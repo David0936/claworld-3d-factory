@@ -9,3 +9,5 @@ __pycache__/
 .venv/
 renders/
 reports/
+*.xlsx
+!skills/industrial-3d-pipeline/templates/settlement.xlsx

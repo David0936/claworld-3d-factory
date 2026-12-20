@@ -27,3 +27,9 @@ python3 tests/smoke.py
 已实现 Blender 资产审查、Workbench 预览帧、Cycles EXR、按池领帧、校验与重跑。逐帧启动进程，重场景要实测加载成本。合成、专业格式导出、回读和归档按 SOP 执行。尚无 CAD/BIM 插件、自动扩容或云端任务提交。
 
 每次迭代更新版本与日志，在具备 Blender 的机器运行测试并重新安装。GitHub Actions 检查版本和日志、语法与安装。项目另有独立日志模板。
+
+## 商单结算
+
+[结算说明](skills/industrial-3d-pipeline/references/settlement.md) · [空白台账](skills/industrial-3d-pipeline/templates/settlement.xlsx)
+
+在仓库根目录执行 `python3 skills/industrial-3d-pipeline/scripts/pipeline.py ledger ~/Documents/3d-ledger`。只需 Python 标准库，不启动 Blender。分别选择接单期和回款期，按订单、流水、渠道核对。实际账本保存在私有目录，不随渲染任务或交付包分发。

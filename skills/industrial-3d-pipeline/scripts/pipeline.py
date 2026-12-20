@@ -16,7 +16,9 @@ from pathlib import Path
 
 S = Path(__file__).resolve().parent
 P = argparse.ArgumentParser()
-P.add_argument("action", choices=["init", "demo", "audit", "plan", "work", "status"])
+P.add_argument(
+    "action", choices=["init", "demo", "audit", "plan", "work", "status", "ledger"]
+)
 P.add_argument("directory", type=Path)
 P.add_argument("--pool", default="local")
 P.add_argument("--limit", type=int, default=0)
@@ -80,6 +82,19 @@ def run(data, base):
         report.unlink()
     return info
 
+
+if A.action == "ledger":
+    template = S.parent / "templates" / "settlement.xlsx"
+    target = root / "三维商单结算台账.xlsx"
+    data = template.read_bytes()
+    root.mkdir(parents=True, exist_ok=True)
+    try:
+        with target.open("xb") as file:
+            file.write(data)
+    except FileExistsError:
+        sys.exit(f"已保留原台账，请使用其他目录新建。{target}")
+    print(target)
+    sys.exit()
 
 if A.action == "init":
     root.mkdir(parents=True, exist_ok=True)
