@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人三维商单"
+  short_description: "筛平台和远程订单，核算到手收入，衔接 Blender 生产、交付与回款"
+  default_prompt: "用 $consumer-3d-orders 检查这条建模委托的用途、资质、AI 限制与远程可行性，估算净回款并起草询单，未授权不外发。"

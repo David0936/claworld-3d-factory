@@ -1,0 +1,1139 @@
+{
+  "asof": "2026-12-21",
+  "headline": "先把个人定制拆成可验收的小单",
+  "intro": "确认作品用途、软件和授权，核算一次修改与平台佣金，再安排第一件数字交付。",
+  "summary": "内置渠道为调研参考，未绑定账号。金额为演示或公开规则，不代表可获得订单、成交或到账。",
+  "steps": [
+    {
+      "title": "选平台",
+      "goal": "先确认个人能开通、能交付、能结算。",
+      "body": "先查真实常住地、账号是否已有、卖家激活、类目限制、身份验证、收款服务与费用表。以首个真实结算验证回款通道。",
+      "proof": "入口、核对日、协议链接、账号阶段、费用页、收款状态。登录资料留在平台或本机密码管理器。",
+      "blocker": "实名和专业资质分开。不要为过审填写推测的姓名、居住地或作品经历。"
+    },
+    {
+      "title": "查需求",
+      "goal": "把私人消费、独立创作者和企业采购分开。",
+      "body": "按交付件搜词，先选近几天的需求。打开详情核对标题、ID、币种、整单或单件、状态、参与数和附件。登录前看不到的字段保持待核。",
+      "proof": "用平台＋项目 ID 去重，生成独立线索目录。",
+      "blocker": "遇到选标、结束、仅展示或历史成交，保留样本，不当作当前可投。"
+    },
+    {
+      "title": "问清用途",
+      "goal": "确认是否只交数字文件，能否完全远程完成。",
+      "body": "明确数量、材质和参考、尺寸、源文件、目标软件和版本、交期与时区、是否实物、商用或转售、是否独占、是否允许展示和使用 AI。",
+      "proof": "写入 brief.json，保留站内确认记录索引。",
+      "blocker": "买方主体或格式不明就先补问。企业采购转交负责人。"
+    },
+    {
+      "title": "估价筛单",
+      "goal": "把制作、沟通、改稿和机器成本算在同一币种。",
+      "body": "用一个典型零件或最慢镜头估工。加入素材许可、外包、机器、投标点和结算成本。记录佣金比例、最低额、最高额及提现分摊。报价按可独立验收的首件拆开。",
+      "proof": "保存报价版本、有效期、金额、交付清单和修改次数。",
+      "blocker": "低预算只缩小明确范围或重谈；约定不清不作整批包干。"
+    },
+    {
+      "title": "站内成交",
+      "goal": "看到正式订单和本阶段已付款或托管证据。",
+      "body": "写明里程碑、样稿、最终交付、许可与源文件。按各平台规定确认合同状态和相应资金保护。每个能独立收款的里程碑单独登记。",
+      "proof": "报价、托管单号或已支付订单编号和金额，按事实记录 quoted 与 funded。",
+      "blocker": "不凭截图或陌生链接付款。无平台保护的线索先核可用的交易方式。"
+    },
+    {
+      "title": "制作首件",
+      "goal": "先看最影响返工的一个样件。",
+      "body": "建立脱敏生产工程。按用途选择灰模、棚拍、试印样块或低面数资产，先验证尺寸、构图、结构和可读性。渲染先试帧再按设备分配。",
+      "proof": "保留输入版本、软件、样图、工时、审批消息和 QA 记录。",
+      "blocker": "禁止云端资料外发时只选本地。缺专业软件则在分流表停留。"
+    },
+    {
+      "title": "确认与改稿",
+      "goal": "把范围内修正和新增工作分开。",
+      "body": "按截图、视图、帧号收集一轮反馈。修正后同机位对照，复核受影响的文件；新增对象、格式或镜头另立里程碑。",
+      "proof": "记录 preview / revising 以及客户确认、变更内容和影响。",
+      "blocker": "标明原始约定、差异、增量、交期后再继续新增内容。"
+    },
+    {
+      "title": "回读交付",
+      "goal": "让客户收到可打开、可复核的约定成果。",
+      "body": "只按清单输出。核哈希、GLB 网格与动画、MP4 时长和全片解码、STL 毫米与拓扑。用目标软件试开后通过平台正式入口提交，按平台规定交源文件。",
+      "proof": "保存提交时间、文件版本、交付编号、校验清单。",
+      "blocker": "平台规定提交完整稿时按其要求执行。隐藏内部报价、个人资料、未授权素材。"
+    },
+    {
+      "title": "验收结算",
+      "goal": "把验收、平台待结和银行到账分开。",
+      "body": "对照平台规定的异议期和结算期，记录验收、待结、实收、提现费、汇率与退款。一个收入只确认一次。",
+      "proof": "按 accepted、clearing、paid 顺序记凭证，核对私有台账。",
+      "blocker": "撤单或争议单保留合同、交付和修改证据。实际部分退款按流水分别登记。"
+    },
+    {
+      "title": "订单复盘",
+      "goal": "把实际工时、净时薪和返修次数用于下一次报价。",
+      "body": "按平台和服务类型统计被看见、有效询单、报价、成交、到账、工时、退款和净回款。首轮每个平台观察 10 条合格需求，小样本不外推稳定收益。",
+      "proof": "写项目 CHANGELOG，按使用权决定是否可进案例库，备份可编辑工程与交付包。",
+      "blocker": "不将客户源文件或未经许可的模型作为二次销售素材。"
+    }
+  ],
+  "cards": [
+    {
+      "kind": "服务",
+      "title": "模型体检与轻量化",
+      "brief": "适合先做小单 · 客户已有模型，明确体积、面数和使用软件。",
+      "text": "可接 Blender 静态模型整理、基础材质检查和网页用 GLB 轻量化。请发原格式、当前体积、目标设备、希望保留的细节和目标上限。先试一个代表零件，确认后再统一处理。交付前后对照图、约定 GLB 和检查记录。绑定重做、丢失贴图重绘、原生 CAD 特征和浏览器集成另计。"
+    },
+    {
+      "kind": "服务",
+      "title": "原创纪念物与打印文件",
+      "brief": "用个人草图或有权使用的照片制作吊牌、桌面小摆件、个性化模型。",
+      "text": "请提供正侧背参考、一个准确尺寸、打印工艺和使用目的。先做一个造型小样，确认轮廓后细化。交付约定毫米尺寸的单件 STL 和效果图，可另选 BLEND 或带材质的 GLB。STL 不带彩色材质。若要切片、试印、喷涂、快递或商用转售，请提前列明。"
+    },
+    {
+      "kind": "服务",
+      "title": "产品转台或拆解短片",
+      "brief": "已有可打开模型时，先交付一个镜头，按秒数和输出尺寸拆价。",
+      "text": "适合个人设计展示和作品集。请提供模型、材质参考、视频比例、时长、帧率及动作顺序。先交灰模运镜样片，确认后制作灯光和材质。交付一条约定分辨率的 MP4 和一张封面图。重新建模、配乐、增加镜头、复杂模拟及可编辑源工程单列。"
+    },
+    {
+      "kind": "服务",
+      "title": "房间与小空间可视化",
+      "brief": "适合个人房间布局与软装搭配。仅按已有尺寸出图。",
+      "text": "按你提供的平面尺寸、门窗高度和现场照片，先确认一个机位的布局灰模，再制作约定数量的效果图。请先确认需要的是视觉参考，还是需要承重、施工、水电或报批文件。后者需按当地专业要求另行安排，本服务只约定视觉表现。"
+    },
+    {
+      "kind": "首次沟通",
+      "title": "中文询单",
+      "brief": "用两轮交流把最影响成本的项目问清楚。",
+      "text": "你好，方便先发一张效果参考或能打开的源模型吗？想确认图里哪几件要做，用来看效果、打印，还是导入其他软件？请顺带标一个真实尺寸、要的文件格式和版本、交期及预算。若是模型出售、商业展示或需要可编辑源文件，也请一开始说明。"
+    },
+    {
+      "kind": "首次沟通",
+      "title": "English · First reply",
+      "brief": "适合模型、打印和可视化需求，按任务删去无关问题。",
+      "text": "Could you share a reference you have permission to use, one reliable dimension, and the intended use of the model? Please confirm the number of pieces, target app and version, required file formats, deadline with time zone, and budget per piece or for the set. Will you need editable source files, resale rights or exclusive use?"
+    },
+    {
+      "kind": "AI 约定",
+      "title": "AI 参与和资料去向",
+      "brief": "先确认平台、客户、素材授权都允许。明确哪些环节由人复核。",
+      "text": "拟使用 AI 辅助[脚本／参考方案／贴图]，由我在 Blender 里复核[比例、结构、材质、动画或拓扑]。未经许可不将你的资料上传第三方生成服务。请确认允许的步骤、是否有禁止使用的工具，以及是否需要保留 AI 说明。若要求全手工，我会先确认是否能按该条件承接。"
+    },
+    {
+      "kind": "AI 约定",
+      "title": "English · AI disclosure",
+      "brief": "把括号内容换成真实使用的环节。",
+      "text": "I propose using AI assistance for [specific steps]. I will check [geometry, scale, materials and export] in Blender. I will not send your source assets to an external AI service without permission. Please confirm any tool restrictions, disclosure requirements or manual-only steps before we agree on the scope."
+    },
+    {
+      "kind": "报价",
+      "title": "锁定首件与价格",
+      "brief": "先提出具体交付物，再让客户决定是否增加源文件与授权。",
+      "text": "本次按[一件／一镜头]报价[币种和金额]，交付[文件、版本、尺寸、帧率]，验收以[指定软件打开后的具体动作]为准。资料齐全且站内第一阶段款已落实后[时间]交灰模，含[次数]次集中调整。目标造型、零件数量或用途变更另核工期和费用。源工程[含／不含]，许可[自用／商用／独占]，公开展示需另行同意。"
+    },
+    {
+      "kind": "改稿",
+      "title": "超范围改稿",
+      "brief": "保留原约定，先列差异和新增金额。",
+      "text": "这次反馈里，[A]属于已确认范围的修正，我会按原约定处理。[B]新增了[部件、格式或镜头]，预计多用[小时]，新增费用[金额]，交付顺延至[时间]。请在平台确认变更或新增里程碑后再安排这部分。"
+    },
+    {
+      "kind": "交付",
+      "title": "文件验收",
+      "brief": "按平台正式交付入口提交，不能只发聊天附件。",
+      "text": "已提交版本[编号]，包含[清单]。请在[软件及版本]中打开，按[验收点]核对。请把要调整的部位集中标注在截图或帧号上。若涉及打印，文件按毫米制作，本次验证覆盖[网格／切片／试印的实际范围]。源文件及许可按订单约定执行。"
+    },
+    {
+      "kind": "平台建档",
+      "title": "Fiverr 地区更正英文草稿",
+      "brief": "仅当系统显示地区与真实居住地不一致时使用，附证据走官方私密通道。",
+      "text": "Hello Fiverr Support, the country shown during onboarding does not match my actual country of residence. Could you help correct the account location to [actual country] before I complete my freelancer profile? Please let me know which proof of residence you accept and where to submit it securely. Thank you."
+    },
+    {
+      "kind": "英文服务",
+      "title": "I will optimize your 3D model for a web-ready GLB",
+      "brief": "可直接整理为英文服务描述的初稿。",
+      "text": "I will inspect your existing model, agree on a visual reference and a file-size or triangle budget, then deliver a tested GLB with before-and-after views. Please share the source format, intended viewer, animation requirements and any parts that must stay separate. The base scope covers one static model. Rig rebuilding, missing texture creation, source files and website integration are quoted separately."
+    },
+    {
+      "kind": "英文服务",
+      "title": "I will create a custom 3D printable keepsake from your sketch",
+      "brief": "用于原创小物件，清楚限定数字交付。",
+      "text": "I will turn a permitted sketch into one personalized keepsake model. First we agree on the silhouette and one real-world dimension. The delivery includes a binary STL in millimetres and a preview image. I check the exported mesh and dimensions. Slicing, physical test prints, shipping, editable project files and resale rights are separate items."
+    },
+    {
+      "kind": "英文服务",
+      "title": "I will render a product turntable or exploded-view animation",
+      "brief": "适合已有模型的买家。",
+      "text": "I will create one short turntable or exploded-view shot from your supplied model. You approve a motion preview before final rendering. Please confirm the desired length, resolution, aspect ratio and movement order. Delivery includes an MP4 and a cover image. Model rebuilding, additional shots, music, simulations and project files are quoted separately."
+    },
+    {
+      "kind": "静态交换",
+      "title": "指定 OBJ 或 FBX 先核范围",
+      "brief": "静态三角网格可以试单。材质、层级、绑定和动画另核。",
+      "text": "请明确目标软件和版本，是否只要静态网格，是否需要保留贴图、材质、对象层级、骨架和动作。当前静态交换样件可核三轴尺寸、三角面数和轴向。OBJ 按米交付，FBX 需在您的软件再验比例。若要求原生参数、材质或角色绑定，我会先复核首件。"
+    },
+    {
+      "kind": "英文模板",
+      "title": "STL or a shipped print?",
+      "brief": "区分电子文件、实物、修改与转售授权。",
+      "text": "Do you need a digital file only, or a physical print delivered to you? Please share one measured dimension in mm, your process and material, minimum wall thickness, how the parts should fit, and who will test the slice. Is this for personal use, printed resale or redistribution of the digital file?"
+    },
+    {
+      "kind": "英文模板",
+      "title": "Static mesh exchange",
+      "brief": "先让客户说清是否接受静态几何，再报价。",
+      "text": "Will a static triangulated OBJ or FBX mesh meet your needs? Please confirm the target application, units, axis and triangle budget. This scope excludes materials, textures, rigs, hierarchy and animation. I can prepare a first piece for a scale and import check before we agree on the full set."
+    },
+    {
+      "kind": "授权",
+      "title": "买家用途和设计方上架权",
+      "brief": "把独占、转售和作品展示分成四个问题。",
+      "text": "作品是个人使用、商业展示，还是要复制实物出售或再次分发数字文件？你需要独占许可吗？交付后是否允许我将原创部分另行上架？能否在作品集中展示效果图？未经允许不展示你的原始素材。"
+    },
+    {
+      "kind": "授权",
+      "title": "Rights and exclusivity",
+      "brief": "Clarify both sides of the licence before pricing.",
+      "text": "Will the files be for personal use, commercial display, selling physical prints, or redistributing digital files? Do you need exclusive rights? May I list the original work separately, and may I show a preview in my portfolio? Your source material will remain private."
+    },
+    {
+      "kind": "场景询单",
+      "title": "相框定制 · 先问五个尺寸和固定条件",
+      "brief": "用实测纸卡宽、高、厚度、最小可见画面与可接受的边缘余量确定报价。",
+      "text": "想先确认照片或卡片的实际宽、高和厚度（毫米），四周最多可以遮住多少，需要保留多大的画面？是正面展示、平放还是要站立或挂墙？您是否接受背面另配背纸或胶带？请说明打印材料、打印设备，是否只要数字 STL。图里的颜色和画芯仅供预览。背板、装饰、卡扣、试印和寄送都需单列。"
+    },
+    {
+      "kind": "场景询单",
+      "title": "Open-back photo frame · first reply",
+      "brief": "Confirm the measured card, visible area, mounting and print process.",
+      "text": "Could you confirm the actual width, height and thickness of the card in millimetres, the area that must stay visible, and your printer and material? The sample is one open-back frame. It needs separate backing or tape. Is a digital STL and one front-and-back preview enough, or would you like a separate quote for a stand, clasp or ornament? Please let me know if there are any restrictions on AI-assisted scripting."
+    }
+  ],
+  "channels": [
+    {
+      "platform": "CGTrader",
+      "tier": "优先",
+      "kind": "定制投标",
+      "position": "从小比例车壳、桌游配件和可打印展示件入手，报价先按单款拆分。",
+      "entry": "https://www.cgtrader.com/3d-modeling-jobs/browse",
+      "browse": "https://www.cgtrader.com/3d-modeling-jobs/browse",
+      "fit": "专业3D资产和定制模型匹配，适合打印件/角色/房间资产",
+      "eligibility": "18岁以上；个人或法人均可；注册后需提交付款协议并激活/验证Hyperwallet",
+      "credential": "个人设计师可加入，不要求公司；需税务/付款协议和KYC；中国收款通道未单独核实",
+      "remote": "3D Projects 支持远程协作，先核站内买方付款和具体交易保护。",
+      "trade": "在 3D Projects 议定范围和价格，确认买方已向平台付款再开工。约定非独占或独占许可，在站内提交。买方点击完成，或打开交付物后 10 个工作日无人提出质量异议时，按协议处理验收。实际到账另核。 上传或更新付款协议后，平台提示 10 个工作日内审核。定制项目按收益表第 2.2 节，成功完成 20 天后应付，通常周三处理，非工作日顺延。先通过付款协议和身份审核。第 1.1 节的新卖家审核后 20 天首款条件写在商城模型销售下，是否适用于本笔定制另核。银行到账另记。",
+      "fees": "定制项目按收益表 2.1，佣金 10%，每单最高 20 美元。推广页仍写 5%。交易前按当单报价框复核。",
+      "ai": "先问 AI 限制。Resell 标记不能证明买方要转售。项目协议第 6.4 节讨论买方是否允许设计方后续上架作品。分别确认买方许可、第三方资料和独占条款。",
+      "blocker": "官方费率页面存在5%与10%封顶20美元的口径差异；Hyperwallet对中国账户可用性未实测；买方要先预付",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.cgtrader.com/discover/sell-3d-models",
+        "https://www.cgtrader.com/3d-modeling-jobs/find-freelance-projects",
+        "https://www.cgtrader.com/pages/earnings-and-payout-schedule",
+        "https://www.cgtrader.com/blog/2025-review-building-better-sales-for-designers",
+        "https://www.cgtrader.com/pages/3d-projects-agreement",
+        "https://www.cgtrader.com/pages/terms-and-conditions",
+        "https://help.cgtrader.com/hc/en-us/articles/360015145117-I-just-sold-my-model-When-will-I-get-paid"
+      ]
+    },
+    {
+      "platform": "几何芯",
+      "tier": "优先",
+      "kind": "定制与现货",
+      "position": "同时看需求广场和原创打印文件。签约前分开问定制费、下载收益和打印分成。",
+      "entry": "https://www.jhx3d.com/designer/join",
+      "browse": "",
+      "fit": "高（可打印/潮玩/产品/角色）：个人作品、定价、需求广场和担保流程完整，Blender可按输出结果尝试；但未见工具限定，建筑BIM适配度低。",
+      "eligibility": "官网有个人设计师入驻和扶持计划：注册、填写设计师信息、审核认证后可上传作品/定价；明确0入驻费、0保证金。",
+      "credential": "设计师实名、个人展示页、原创付费模型和需求广场；协议说明模型版权归设计师、授权平台使用，跨平台规则以入驻协议为准。",
+      "remote": "设计上传、需求响应、验收和提现均可在线进行，未见现场要求；涉及3D打印/实体交付时由平台承担生产链，但大陆个人收款方式仍未核实。",
+      "trade": "既可上传原创付费模型按分佣销售，也可在需求广场自主接单；平台写明担保交易、验收后付款，同时连接3D打印定制，不是纯工程BIM撮合。",
+      "fees": "平台签约页写入驻费、保证金均为零，另有模型打印分佣 6% 起的宣传。下载收益、打印分成和买方定制单收费不同，订约前看对应协议。",
+      "ai": "公开页有 AI 辅助案例。原创、平台审核与客户许可仍需逐项确认。不能把平台工具说明当作每笔委托的授权。",
+      "blocker": "平台重点是3D打印和C端实体产品，需满足原创性与可制造性；分佣/提现规则不透明，版权授权和跨平台限制要逐条看协议。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.jhx3d.com/designer",
+        "https://www.jhx3d.com/designer/center",
+        "https://www.jhx3d.com/designer/join",
+        "https://www.jhx3d.com/",
+        "https://www.jhx3d.com/aboutUs"
+      ]
+    },
+    {
+      "platform": "闲鱼",
+      "tier": "优先",
+      "kind": "服务上架",
+      "position": "用买家自己的参考图做小物件、摆件和模型修复，先在 App 查看可发布类目。",
+      "entry": "https://www.goofish.com/",
+      "browse": "",
+      "fit": "适合纯Blender低客单散单和消费者式定制展示，发布成本低；但服务商准入、托管、虚拟服务售后规则公开度弱于专业众包平台。",
+      "eligibility": "普通卖家通过App发布商品或服务；官方协议对特殊商品/服务要求实名或真人认证。普通三维卖家是否要营业执照、鱼小铺资格或额外审核未核实，不能据此认定买方是个人消费者。",
+      "credential": "发布需要标题、图片和价格，官方App可用AI识图生成描述并允许编辑；未找到三维服务统一作品审核、行业资质或保证金规则。",
+      "remote": "数字模型可线上沟通和文件交付，通常不依赖地点；官方协议未承诺在家办公或地域不限。",
+      "trade": "App路径为卖闲置→发服务/发布；买家下单后按平台订单和支付宝流程交易，虚拟服务退款以订单约定和纠纷规则为准，提现时效未核实。客户需求、参考图、格式、修改范围和源文件需在商品详情/聊天中约定。",
+      "fees": "官方协议只说明按卖方软件服务费规则实时划扣；本次未从一手规则直核出三维服务统一费率或封顶，当前以App后台/订单显示为准。",
+      "ai": "官方明确提供AI识图、生成商品描述的发布辅助；没有公开规则明确允许或禁止AI生成三维模型交付，仍须遵守知识产权、欺诈和平台内容规则。",
+      "blocker": "缺少公开的三维类目保证金、统一审核、提现和虚拟服务退款细则；客源及纠纷处理更依赖商品页和聊天留痕。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.goofish.com/",
+        "https://terms.goofish.com/legal-agreement/terms/suit_bu1_taobao/suit_bu1_taobao202103021554_43790.html",
+        "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+        "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230509172204596/20230509172204596.html"
+      ]
+    },
+    {
+      "platform": "Fiverr",
+      "tier": "优先",
+      "kind": "服务上架",
+      "position": "以模型体检、产品转台、原创打印小件做三种菜单。所在地与卖家审核通过再上线。",
+      "entry": "https://www.fiverr.com/join",
+      "browse": "",
+      "fit": "适合把宠物、头像、收藏摆件、打印文件包装成标准Gig",
+      "eligibility": "基础注册后仍需完成卖家资料、身份或电话验证与服务审核。平台按注册时所在国家设置地区，错误须联系客服并提供居住证明。",
+      "credential": "电话验证；可能要求政府证件；可选个人或企业验证；不要求先有企业",
+      "remote": "数字化远程交付；中国卖家账户及收款服务商覆盖未在公开页单独确认",
+      "trade": "买家可用客户账户下单并发起定制需求；不走投标点，靠Gig/Custom Offer承接",
+      "fees": "通常按订单金额的 80% 形成卖家收入，标准结算期通常为完成后 14 天，提现服务和地区另核。",
+      "ai": "允许AI辅助；成品须原创、经过实质精修并符合客户要求；客户禁止时要遵守/披露，不得上传未改的通用AI输出",
+      "blocker": "中国卖家收款通道需实际账户确认；需要执照的工程/建筑等受监管服务禁止无资质提供",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.fiverr.com/join",
+        "https://help.fiverr.com/hc/en-us/articles/360010558598-Creating-editing-your-freelancer-profile",
+        "https://help.fiverr.com/hc/en-us/articles/34069565843985-How-Fiverr-works-for-freelancers",
+        "https://help.fiverr.com/hc/en-us/articles/37333301560593-Using-AI-on-Fiverr-Guidelines-for-freelancers-and-clients"
+      ]
+    },
+    {
+      "platform": "一品威客",
+      "tier": "优先",
+      "kind": "定制投标",
+      "position": "优先看明确只交数字模型、资料齐全的小修小改，核对托管与投标消耗。",
+      "entry": "https://www.epwk.com/login.html",
+      "browse": "",
+      "fit": "有三维建模任务和公开小额需求，适合Blender模型/改模；但平台竞争和企业外包需求较多，买方不必然是消费者。",
+      "eligibility": "个人、工作室或企业均可作为人才接单；个人实名需手机号、姓名、身份证并完成人脸或银行卡校验，企业还需营业执照、法人证件和公司信息。没有发现三维行业资质作为普遍硬门槛。",
+      "credential": "可上传服务和作品并投标；比赛/任务使用要求实名，是否收保证金由任务规则决定。客户图纸、参考和源文件范围按具体任务约定，统一作品审核标准未核实。",
+      "remote": "任务大厅、沟通和交付在线完成，个人远程接单可行；官网未承诺地域不限或在家保障。",
+      "trade": "发布需求→选模式→托管赏金→提交方案→验收付款；无有效投稿的比稿可按规则退款。验收后付款，具体提现时效未核实；客户应在任务中说明图纸、格式、修改次数等文件要求。",
+      "fees": "公开VIP页同时显示普通模式10%平台服务费、VIP可免服务费；VIP为付费权益，任务保证金可能另计，三维类当前费率需以登录后的任务/账户规则为准。",
+      "ai": "平台有AI服务商招募/AI任务推荐内容，但没有规则明确允许或禁止AI生成的Blender模型作为交付物，未核实。",
+      "blocker": "普通抽成或VIP成本、投标竞争、任务级保证金及提现细则需要逐单确认；作品/资质不等于能绕过验收。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://talent.epwk.com/",
+        "https://task.epwk.com/task/",
+        "https://m.epwk.com/rules/rules-view.html?rule_id=778",
+        "https://www.epwk.com/release.html",
+        "https://talent.epwk.com/vip/",
+        "https://www.epwk.com/about-view-reg.html"
+      ]
+    },
+    {
+      "platform": "猪八戒网",
+      "tier": "条件满足再试",
+      "kind": "开店与投标",
+      "position": "准备作品、过个人实名及店铺审核，再测不付费或低成本渠道。",
+      "entry": "https://kw.zbj.com/join",
+      "browse": "",
+      "fit": "个人入口、实名/审核/托管规则最清晰，且有公开三维低客单套餐；适合先上架纯Blender模型、渲染和小型定制。",
+      "eligibility": "个人可开店，须年满18岁并实名；个人店上传身份证正反面，企业店上传营业执照及法人证件；特殊类目另需许可。个人年店铺营收达10万元时按规则办理市场主体登记，不能据此推断营业执照是个人普遍入驻硬门槛。",
+      "credential": "类别/资料审核一般不超过3个工作日；要填技能属性、参加入驻考试，并至少发布3项服务和2个案例。个人基础保证金可用芝麻信用免缴，具体类目资质按规则。",
+      "remote": "沟通、报价和文件交付在线完成，地点通常不受限；官网未承诺在家办公或地域保障。",
+      "trade": "客户提需求后服务商报价、接单或投标；平台托管/担保，验收后结算。客户需给出需求、时间和预算，CAD、参考图、源文件格式等由双方按项目约定；提现时效未核实。",
+      "fees": "入驻页称基础技术服务费10%；现行服务商协议按订单类型收0.6%至20%，竞标/计件类为20%，以订单规则为准；保证金或芝麻信用免缴，会员另收费。",
+      "ai": "官方创作者协议要求AI、深度合成等生成/非真实信息显著标注，不得冒充自然创作；允许的具体AI三维交付范围未核实。",
+      "blocker": "抽成、保证金、入驻考试和履约售后会增加成本；特殊类目可能要资质，个人年营收十万元登记规则需留意。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://kw.zbj.com/join",
+        "https://rule.zbj.com/ruleshow-0?pid=273",
+        "https://rule.zbj.com/mobile/ruleshow-0?pid=148",
+        "https://rule.zbj.com/ruleshow-0?categoryId=289&pid=1434"
+      ]
+    },
+    {
+      "platform": "站酷设计服务",
+      "tier": "条件满足再试",
+      "kind": "服务上架",
+      "position": "用棚拍、拆解图和 GLB 样件做作品展示，先核实作品审核与服务交易入口。",
+      "entry": "https://www.zcool.com.cn/design-service",
+      "browse": "",
+      "fit": "有三维服务品类，适合展示Blender作品并承接小型定制；但买方以设计需求为主，公开订单量和定价不统一。",
+      "eligibility": "先上传作品后才能开设计服务；首次创建服务需身份证认证，服务与案例会审核，公开FAQ称工作日约2小时、非工作日约24小时；站酷服务列表有三维品类。",
+      "credential": "核心是作品/案例审核和个人ID认证；未见三维行业资质或统一保证金硬门槛。官方上传规范要求3D模型使用通用格式并带纹理；客户尺寸、格式和参考资料按项目约定。",
+      "remote": "在线沟通、下单和文件交付，地点通常不受限；平台未承诺线下/在家之外的额外条件。",
+      "trade": "设计师发修改后价格链接→买家付款→草稿/成稿→水印预览→确认后交源文件；资金托管到源文件确认。个人每周四提现，FAQ称通常当日或次工作日；客户需给需求和参考文件。",
+      "fees": "服务费6%；个人提现涉及税费代扣/代缴，企业月结并开票；未见固定保证金要求。",
+      "ai": "站酷用户协议要求AI生成或辅助内容显著标注，并保证原创/获授权；AI生成三维模型的具体接单范围未核实。",
+      "blocker": "必须先有可审作品并通过审核，另有6%服务费和个人税务处理；源文件在买家确认后交付，需提前约定修改及版权。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.zcool.com.cn/design-service",
+        "https://www.zcool.com.cn/article/ZMTY1MTIzNg==.html",
+        "https://www.zcool.com.cn/article/ZMTYyMTgxMg==.html",
+        "https://www.zcool.com.cn/userAgreement",
+        "https://www.zcool.com.cn/retouching/product-list"
+      ]
+    },
+    {
+      "platform": "Freehunter",
+      "tier": "条件满足再试",
+      "kind": "撮合线索",
+      "position": "中文公仔、家具与家装可视化。明确远程、币种与付款保障后再接。",
+      "entry": "https://freehunter.hk/sign-up/step/1",
+      "browse": "",
+      "fit": "有实际3D设计类目和远程家具3D模型/CAD岗位，Blender个人可尝试产品、室内或游戏资产；工业BIM散单量未核实。",
+      "eligibility": "Freelancer可注册、建免费个人专页和作品集；工作板覆盖香港、台湾、新加坡，公开页未确认中国大陆个人的注册、身份和收款条件。",
+      "credential": "以个人专页、作品集和岗位报价/提案为主；平台会审核工作发布，3D Design类目明确包含工业、产品、建筑和游戏方向。",
+      "remote": "工作板有明确遥距/WFH的3D家具绘图岗位；也有大量香港本地岗位，不能把所有任务视为全远程。",
+      "trade": "工作板线索由Freelancer申请、报价并在聊天室直接联系客户；公开资料未见平台托管、验收或结款保障，实质是撮合后直接协商。",
+      "fees": "免费用户可建档和作品集；公开Premium页称订阅后可任意申请工作，具体月费未展示；未核实成交抽成或平台担保费。",
+      "ai": "平台有3D Design及AI/Digital Transformation分类，但未见针对AI生成模型交付的专项规则。",
+      "blocker": "客源和预算以香港及HKD为主；大陆个人跨境身份、收款和税务未核实，主动申请可能需要订阅，且没有平台托管。",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://freehunter.hk/freelancejobs",
+        "https://freehunter.hk/about-us",
+        "https://freehunter.hk/freelancers/3D%E8%A8%AD%E8%A8%88",
+        "https://freehunter.hk/tutorial/%E6%83%B3%E6%89%BEFreelancer%E6%8E%A5%E6%B4%ADFreelance%E5%B7%A5%E4%BD%9C%EF%BC%9FFreehunter%E9%83%BD%E8%83%BD%E5%B9%AB%E4%BD%A0",
+        "https://freehunter.hk/en/premium",
+        "https://freehunter.hk/freelancejobs/17121/Auditing",
+        "https://freehunter.hk/freelancejobs/12524/3D%E5%8D%A1%E9%80%9A%E5%85%AC%E4%BB%94%E9%80%A0%E5%9E%8B"
+      ]
+    },
+    {
+      "platform": "Cad Crowd",
+      "tier": "条件满足再试",
+      "kind": "定制投标",
+      "position": "按项目筛可打印收藏件。需要实体特征树和制造签字的项目另交专业方。",
+      "entry": "https://www.cadcrowd.com/signup?role=designer",
+      "browse": "",
+      "fit": "适合可打印配件、首饰、功能小物和高细节摆件，工程型需求更强",
+      "eligibility": "全球专家可申请；18岁以上；官方禁付国家清单未列中国；需提交详细档案并等待审核",
+      "credential": "个人专家档案可申请；提现姓名和地址须与法律信息匹配；工程项目可能要求相应能力证明",
+      "remote": "合同和竞赛均可远程；页面显示Remote和payment ready状态",
+      "trade": "主要是CAD/工程和竞赛，不是纯C端消费平台；个人买方适用性未被官方单独确认",
+      "fees": "竞赛无设计师报名费；job contract平台向客户报价增加20%，managed service另有加价；设计师每月30个job credits",
+      "ai": "未找到专门自由职业者AI规则；credits说明提到低质量AI slop，建议披露辅助并保证可交付原创",
+      "blocker": "普通账户每月30个credits且每次申请1个；中国PayPal/Payoneer提款未实测；部分项目偏工程资质",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.cadcrowd.com/signup?role=designer",
+        "https://www.cadcrowd.com/help/designers/eligible-experts/",
+        "https://www.cadcrowd.com/help/designers/what-is-cad-crowd/",
+        "https://www.cadcrowd.com/help/designers/service-fees/",
+        "https://www.cadcrowd.com/help/designers/credits/",
+        "https://www.cadcrowd.com/help/designers/how-do-i-get-paid/",
+        "https://www.cadcrowd.com/help/designers/what-currency-is-used-on-cad-crowd/"
+      ]
+    },
+    {
+      "platform": "PeoplePerHour",
+      "tier": "条件满足再试",
+      "kind": "定制投标",
+      "position": "房间可视化、小产品、船模或小型资产。先过个人资料与作品审核。",
+      "entry": "https://www.peopleperhour.com/site/register?hasFreelancerMemberPreselected=1",
+      "browse": "",
+      "fit": "适合房间/店铺渲染、产品建模、照片转打印模型",
+      "eligibility": "免费注册但需自由职业者申请审核；看真实照片、地点匹配、英语和作品集；付费不保证通过",
+      "credential": "个人账户可经营，也可作为sole trader/company；需真实资料、头像和作品集；不要求先有公司",
+      "remote": "远程项目；买方先支付deposit后开始，常见3D设计和室内渲染",
+      "trade": "个人买方未被明确排除；Offer/Proposal均可；新自由职业者可能需订阅",
+      "fees": "按同一买家累计交易额：低于£250收20%，£250–5,000收7.5%，超过£5,000收3.5%；无注册/搜索/发布Offer费",
+      "ai": "若交付主要由AI生成须告知买家；Offer应明确AI，不能以AI slop冒充人工原创并应遵守客户偏好",
+      "blocker": "审核看英语、地点和作品集；中国收款账户未在官方清单中单独确认；不保证申请通过",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.peopleperhour.com/site/register?hasFreelancerMemberPreselected=1",
+        "https://support.peopleperhour.com/hc/en-us/articles/4408655983633-Freelancer-Application-Process",
+        "https://www.peopleperhour.com/static/manual",
+        "https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees",
+        "https://www.peopleperhour.com/static/terms"
+      ]
+    },
+    {
+      "platform": "Useme",
+      "tier": "条件满足再试",
+      "kind": "定制投标",
+      "position": "有收藏公仔、配件等需求。先确认个人资料、所在地税务要求、结算方式。",
+      "entry": "https://useme.com/en/users/create-account/",
+      "browse": "",
+      "fit": "目前能核到定制人像、收藏公仔、照片转打印件和Bambu小配件直链",
+      "eligibility": "先确认平台支持注册地、实名认证和接单条件，地区及税务规则按个人情况核实。",
+      "credential": "需个人/公司资料、税号、地址、出生日期和电话；验证后才能正常发送offers；不要求必须注册公司",
+      "remote": "远程数字交付；页面有STL/3MF打印文件、摆件和小配件项目",
+      "trade": "可见个性化3D打印委托；个人买方未单独确认；付款和发票由Useme流程处理",
+      "fees": "Flex外币服务费4.99%，最低5美元、最高69美元；PLN为9.8%；注册、浏览、发offer免费；Comfort为99美元/月",
+      "ai": "未检出专门的官方AI使用规则；应自行披露AI辅助、确认版权和客户禁止项",
+      "blocker": "中国可注册但收款方式/币种需按账户国家实测；大量项目为波兰语；部分委托要求独家版权转让",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://help.useme.com/en/useme-terms-and-conditions",
+        "https://useme.com/en/users/create-account/",
+        "https://help.useme.com/en/how-to-create-an-account-on-useme",
+        "https://help.useme.com/en/how-to-post-a-job-offer",
+        "https://help.useme.com/en/can-i-become-a-freelancer-on-useme",
+        "https://help.useme.com/en/en/faq-1",
+        "https://help.useme.com/en/pricing-for-freelancers"
+      ]
+    },
+    {
+      "platform": "Freelancer.com",
+      "tier": "条件满足再试",
+      "kind": "定制投标",
+      "position": "可看宠物与纪念公仔预算，留意最低佣金、闲置账户费和投标余额要求。",
+      "entry": "https://www.freelancer.com/signup",
+      "browse": "",
+      "fit": "公开3D打印小雕像和宠物项目多，适合低客单验证",
+      "eligibility": "16岁以上；免费注册并选择账户类型；提现可能触发KYC",
+      "credential": "个人账户可注册；需有效邮箱，后续可能要求身份/地址核验；不要求企业",
+      "remote": "Worldwide项目和远程交付；可见3D打印、宠物和小人像需求",
+      "trade": "个人买方是否被单独确认未见限制；主要通过公开项目投标",
+      "fees": "固定项目通常按 10% 或 5 美元取高，小时项目通常 10%。部分高风险项目要求 20 美元或更高可用余额。连续 6 个月未登录可能每月收至多 25 美元，重新激活后可申请退回。",
+      "ai": "竞赛提交需声明No AI/AI assisted/AI generated；不得把纯AI作品冒充实质人工能力",
+      "blocker": "免费投标量有限；部分投标有最低余额/付费推广；中国提现方式需按账户国家下拉实测",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.freelancer.com/feesandcharges",
+        "https://www.freelancer.com/about/terms",
+        "https://www.freelancer.com/signup",
+        "https://www.freelancer.com/support/employer/general/how-to-get-started-at-freelancer-com",
+        "https://www.freelancer.com/support/freelancer/payments/withdrawal-methods?keyword=withdrawal&w=f"
+      ]
+    },
+    {
+      "platform": "Workana",
+      "tier": "条件满足再试",
+      "kind": "定制投标",
+      "position": "检索西葡语微缩模型和打印需求，明确解锁方式与买方身份。",
+      "entry": "https://www.workana.com/signup",
+      "browse": "https://www.workana.com/en/jobs?skills=autodesk-revit",
+      "fit": "有收藏公仔、Toy/Chibi、FDM多色和3D打印工具的公开需求",
+      "eligibility": "免费注册；官方有China自由职业者和country=CN页面；资料审核常需15–30天",
+      "credential": "需头像、费率、经验和作品集；设计/多媒体类别建议/要求Behance链接；提现需PayPal或Payoneer等",
+      "remote": "远程项目并有Escrow；中国页面可见；语言以西语、葡语和英语为主",
+      "trade": "平台存在个性化公仔、桌游模型和打印工具需求；个人买方未被单独确认",
+      "fees": "自由职业者按同一客户累计额收20%（前300美元）、10%（301–3000美元）、5%（3000美元以上）；注册/投标免费；客户服务费4.5%最低2美元。官方条款列出每月 15 美元，最长一年，还涉及余额与长期闲置账号关闭。开通前逐项核对账户适用条件。",
+      "ai": "未找到专门官方自由职业者AI规则；应遵守作品权利、客户禁用要求并披露重要AI辅助",
+      "blocker": "先判断是否会持续使用。先过资料审核且初始连接数少；语言是主要门槛；中国提现方法按账户可用性确认，页面预算经常不公开",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.workana.com/signup",
+        "https://www.workana.com/en/freelancers/china",
+        "https://www.workana.com/en/jobs?country=CN",
+        "https://www.workana.com/work/freelancers",
+        "https://help.workana.com/hc/en-us/articles/360041235874-How-is-the-commission-calculated-at-Workana",
+        "https://help.workana.com/hc/en-us/articles/360040846094-How-much-does-it-cost-to-use-Workana",
+        "https://help.workana.com/hc/en-us/articles/360041401194-How-does-profile-moderation-work-on-Workana",
+        "https://help.workana.com/hc/en-us/articles/360041322313-How-do-I-set-my-Withdrawal-Options",
+        "https://help.workana.com/hc/en-us/articles/360041499974-WORKANA-TERMS-AND-CONDITIONS"
+      ]
+    },
+    {
+      "platform": "Ko-fi Commissions",
+      "tier": "条件满足再试",
+      "kind": "约稿服务",
+      "position": "适合已有受众的创作者开预约位，先核实收款服务商可用性。",
+      "entry": "https://ko-fi.com/commissions",
+      "browse": "",
+      "fit": "已有3D角色、VRChat重纹理等公开委托页，搭建快",
+      "eligibility": "注册页要求 18 岁或以上。可创建委托页，需具备地区支持的收款方式。",
+      "credential": "必须连接自己的PayPal或Stripe；Ko-fi不代收、不保管余额",
+      "remote": "可远程接数字定制单；付款即时直达，交付与退款由创作者管理",
+      "trade": "可直接接定制单/数字商品，但主要靠自己引流，不是投标市场",
+      "fees": "Commission平台费5%（Gold按官方方案可为0%）；PayPal/Stripe处理费另计",
+      "ai": "非全面禁AI；禁止侵权、违法AI用途及抓取Ko-fi内容训练模型，并受支付商规则约束",
+      "blocker": "大陆创作者必须先确认PayPal/Stripe收款资格；无平台托管式争议保护",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://help.ko-fi.com/hc/en-us/articles/360016170433-What-are-Ko-fi-Commissions",
+        "https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee",
+        "https://help.ko-fi.com/hc/en-us/articles/115003980153-I-don-t-have-a-PayPal-account",
+        "https://help.ko-fi.com/hc/en-us/articles/360007937553-Ko-fi-Content-Guidelines"
+      ]
+    },
+    {
+      "platform": "Reddit · 3Drequests",
+      "kind": "个人询单社区",
+      "position": "从用户写明的礼物、家中物件、旧居微缩与打印补件中识别数字文件需求。",
+      "entry": "https://www.reddit.com/r/3Drequests/",
+      "browse": "https://www.reddit.com/r/3Dprintmything/",
+      "fit": "按 Paid Request、Solved、Completed、Closed 和发帖日筛选。打印与邮寄需求另分流。",
+      "credential": "社区规则和各版要求单独核。用户发帖不代表已经托管，核清权利、付款、争议与隐私。",
+      "eligibility": "渠道仅用于作品和线索。开店、订单权限与结算待核。",
+      "remote": "模型文件可以远程，实物寄送看买家所在地区。",
+      "trade": "只作需求发现。确认社区允许的沟通方式和双方可用的受保护交易渠道，没有托管证据不排产。",
+      "fees": "没有核实统一交易费率，不能填零。",
+      "ai": "核每个社区和买方要求。禁止批量私信或重复发广告。",
+      "blocker": "历史帖大多没有成交价，已关闭需求不列为在招。",
+      "sources": [
+        "https://www.reddit.com/r/3Drequests/",
+        "https://www.reddit.com/r/3Dprintmything/",
+        "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam"
+      ],
+      "tier": "线索与作品",
+      "evidence": "平台规则与公开页面。未验证该账号的服务发布权限。"
+    },
+    {
+      "platform": "小红书",
+      "kind": "作品与店铺",
+      "position": "用纪念吊牌、个人书房、定制模型对比图展示能力。",
+      "entry": "https://zhaoshang.xiaohongshu.com/",
+      "browse": "https://www.xiaohongshu.com/",
+      "fit": "可查个人店入驻路径，仍要核实具体数字服务类目和交易功能。",
+      "credential": "个人店需个人身份实名。作品发布、店铺开通和数字定制可售类目分别确认。",
+      "eligibility": "渠道仅用于作品和线索。开店、订单权限与结算待核。",
+      "remote": "参考图和成品图可线上沟通。先核平台内能否交易和交文件。",
+      "trade": "按平台允许的商品和服务入口完成沟通、下单、交付和售后。不得引导站外付款。",
+      "fees": "按个人店、类目与保证金实况核算。",
+      "ai": "查看当前发布界面的生成内容声明和素材授权要求。",
+      "blocker": "本轮未实测该账号的定制建模上架资格。",
+      "sources": [
+        "https://school.xiaohongshu.com/rule/detail/119931",
+        "https://school.xiaohongshu.com/lesson/normal/ded6832bd8194bc69fe33130faaa4f4b",
+        "https://zhaoshang.xiaohongshu.com/home/index"
+      ],
+      "tier": "线索与作品",
+      "evidence": "平台规则与公开页面。未验证该账号的服务发布权限。"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "kind": "视频与店铺",
+      "position": "分镜展示建模过程和实际回读。核对小店与工房当前可用的服务类目。",
+      "entry": "https://www.bilibili.com/opus/1035859684180885510",
+      "browse": "https://www.bilibili.com/",
+      "fit": "工房旧教程覆盖绘画、实物与资料，不足以证明三维服务现在可售。",
+      "credential": "2025 年官方公告将部分手工、手办模玩、极客创造及知识服务成品转小店，须核开店主体和新类目。",
+      "eligibility": "渠道仅用于作品和线索。开店、订单权限与结算待核。",
+      "remote": "视频可远程展示。定制、数字下载与发实物分开。",
+      "trade": "已具备对应类目时按平台内订单履约。展示视频本身不代表有交易保障。",
+      "fees": "按开通当日收费和保证金规定核算。",
+      "ai": "发布前核对创作声明、素材和音频许可。",
+      "blocker": "不能直接套用早期工房成品教程作为准入证明。",
+      "sources": [
+        "https://www.bilibili.com/opus/1035859684180885510",
+        "https://www.bilibili.com/blackboard/activity-tUJfB3ZOgF.html",
+        "https://www.bilibili.com/read/cv19834987"
+      ],
+      "tier": "线索与作品",
+      "evidence": "平台规则与公开页面。未验证该账号的服务发布权限。"
+    },
+    {
+      "platform": "抖音",
+      "kind": "视频与店铺",
+      "position": "先用成品、分件和成片展示工艺。核对个人店可经营类目。",
+      "entry": "https://school.jinritemai.com/doudian/web/articlev0/101824",
+      "browse": "https://www.douyin.com/",
+      "fit": "个人店涉及可经营范围。当前未验证能售卖模型文件或外包设计。",
+      "credential": "按最新招商标准及类目清单核主体、保证金和所需材料。",
+      "eligibility": "渠道仅用于作品和线索。开店、订单权限与结算待核。",
+      "remote": "视频沟通可线上。数字模型履约以商家后台实际允许为准。",
+      "trade": "使用许可的站内交易和售后入口，避免诱导第三方交易。",
+      "fees": "按实际开放类目、服务费、保证金和退款条件核算。",
+      "ai": "核对发布声明与商业使用范围。",
+      "blocker": "先验证服务商品能否发布，暂作作品渠道。",
+      "sources": [
+        "https://school.jinritemai.com/doudian/web/articlev0/101824",
+        "https://school.jinritemai.com/doudian/web/articlev0/101818",
+        "https://school.jinritemai.com/doudian/web/articlev0/aHq5uvgaYmeC",
+        "https://school.jinritemai.com/doudian/web/articlev0/113347"
+      ],
+      "tier": "线索与作品",
+      "evidence": "平台规则与公开页面。未验证该账号的服务发布权限。"
+    },
+    {
+      "platform": "Cults3D",
+      "tier": "线索与作品",
+      "kind": "现货或激励",
+      "position": "可复用原创 STL 数字下载。需核清授权范围、平台净价与实际提现。",
+      "entry": "https://cults3d.com/en/upload",
+      "browse": "",
+      "fit": "3D打印和模型库强，适合Blender做纪念物、桌游和打印现货",
+      "eligibility": "上传首个模型即可成为卖家；可发布免费或付费STL、OBJ、3MF等文件",
+      "credential": "提现需有效Hyperwallet或Payoneer；官方表写覆盖250国，但未在该表点名中国",
+      "remote": "买家付款后自动下载数字文件；无按brief管理定制单的原生流程",
+      "trade": "主要是现货数字文件/Clans销售，不是直接定制接单市场",
+      "fees": "卖家获净售价80%，Cults佣金20%；无订阅/固定上架费；提现约Hyperwallet€1.7或PayoneerUS$2",
+      "ai": "允许AI但必须勾选Made with AI；默认No AI筛选；禁止AI工具抓取文件和图片训练",
+      "blocker": "仍依赖Hyperwallet/Payoneer外部提现；中国大陆可用的具体提现路径需开户时验证，且不接定制需求",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://cults3d.com/en/upload",
+        "https://cults3d.com/en/questions",
+        "https://cults3d.com/en/payouts/methods",
+        "https://cults3d.com/en/pages/filtering-ai-generated-designs",
+        "https://cults3d.com/en/pages/what-payment-options"
+      ]
+    },
+    {
+      "platform": "Upwork",
+      "tier": "企业或专业分流",
+      "kind": "商业用途",
+      "position": "平台条款限商业用途。可观察预算，私人消费订单不走此渠道。",
+      "entry": "https://www.upwork.com/nx/signup/?accountType=freelancer",
+      "browse": "",
+      "fit": "研究商业单对工时、预算和交付件的要求。",
+      "eligibility": "18岁以上；覆盖180+国家，受限清单未列中国；可注册不等于必过审",
+      "credential": "个人可开自由职业者账户；需位置和身份验证；不要求企业资质",
+      "remote": "有Worldwide远程项目；中国大陆远程接单入口可见",
+      "trade": "平台条款定位为企业业务，不适用于个人/消费者买方；可见个人化模型需求但买方性质未确认",
+      "fees": "免费加入；每合同自由职业者服务费0–15%；中国CNY本地银行提现每次0.99美元",
+      "ai": "允许生成式AI，但须遵守客户限制和第三方权利；不得误导，要求披露时需披露",
+      "blocker": "投标通常消耗Connects（0.15美元/个；新户可能先购买Connects/Plus）；提现实名及个人买方限制需实账户核验",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://www.upwork.com/legal#useragreement",
+        "https://www.upwork.com/nx/signup/?accountType=freelancer",
+        "https://support.upwork.com/hc/en-us/articles/211067778-Who-s-eligible-to-join-and-use-Upwork",
+        "https://www.upwork.com/i/how-it-works/freelancer/",
+        "https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee",
+        "https://support.upwork.com/hc/en-us/articles/211063888-How-to-withdraw-earnings-with-Direct-to-Local-Bank",
+        "https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration"
+      ]
+    },
+    {
+      "platform": "Artistree",
+      "tier": "暂缓",
+      "kind": "约稿服务",
+      "position": "官方卖家地区表未见中国大陆，真实居住地与服务资格未核清前暂缓。",
+      "entry": "https://artistree.io/faq",
+      "browse": "",
+      "fit": "官方帮助明列3D Modelers，适合Blender数字模型、VR和STL",
+      "eligibility": "FAQ 按卖家所在地区列可用范围。核查时有香港、澳门等，未见中国大陆。",
+      "credential": "先验本人卖家地区，不能从使用 PayPal 或有客户账号推定卖家可收款。",
+      "remote": "官方帮助明确要求数字、定制并通过Artistree交付；支持表单/提案/文件流程",
+      "trade": "可直接接定制单；Marketplace需审核，不是只卖下载现货",
+      "fees": "FAQ 列美元固定费 2.60 美元及其他币种对应额，须在具体费用页核扣取方和所有适用费用。",
+      "ai": "FAQ 表示定位传统数字艺术。AI 脚本和程序化三维创作适用边界仍未确认。",
+      "blocker": "卖家地区限制及 AI 规则。",
+      "evidence": "实际展开官方 FAQ 的卖家国家、货币和 AI 条目。",
+      "sources": [
+        "https://artistree.io/",
+        "https://artistree.io/faq",
+        "https://artistree.notion.site/Know-Before-You-Sell-4eea065f69e746e5a332f17b411da791",
+        "https://artistree.notion.site/Marketplace-FAQs-0692f12830b94d6a83226b27976a915a?pvs=25",
+        "https://artistree.io/terms-and-conditions"
+      ],
+      "status": "按本人实际情况核实"
+    },
+    {
+      "platform": "米画师",
+      "tier": "线索与作品",
+      "kind": "约稿服务",
+      "position": "可核个人约稿和资金担保，先查三维文件及 AI 脚本能否通过画师审核。",
+      "entry": "https://www.mihuashi.com/",
+      "browse": "",
+      "fit": "C端约稿强，但平台偏2D插画/游戏美术，纯Blender三维建模是否收录和需求规模未核实。",
+      "eligibility": "使用完整功能需实名。画师资格需上传 4 张高完成度原创作品，按画师行为规范在 5 个工作日内审核。",
+      "credential": "个人画师需经申请才可应征企划及开设橱窗。当前可见 Live2D，未见独立三维类目。",
+      "remote": "约稿、分阶段上传和沟通线上完成，通常可远程；不等同平台承诺在家办公或地域不限。",
+      "trade": "平台提供企划、定向邀请、橱窗和分阶段资金担保。提现收款账号须与平台实名一致。规则写明正常条件下 T+1 个工作日内审核、T+2 个工作日内到账，实际以账户通知为准。",
+      "fees": "提现规则涉及预扣及申报，提现页金额可能为预估。平台佣金及单笔费用另核。",
+      "ai": "未找到公开官方AI生成内容专项条款，未核实；不应把平台审核通过等同于允许AI代作。",
+      "blocker": "先查是否接受 BLEND、STL 或 GLB 委托和 AI 脚本辅助。",
+      "evidence": "核对米画师注册、平台协议、画师行为规范、橱窗及提现说明。",
+      "sources": [
+        "https://www.mihuashi.com/",
+        "https://apps.apple.com/cn/app/%E7%B1%B3%E7%94%BB%E5%B8%88/id1146790989",
+        "https://www.mihuashi.com/register/",
+        "https://www.mihuashi.com/stalls",
+        "https://www.mihuashi.com/terms/mihuashi",
+        "https://www.mihuashi.com/terms/painter",
+        "https://www.mihuashi.com/terms/vat-declaration",
+        "https://www.mihuashi.com/terms/stall_create",
+        "https://www.mihuashi.com/terms/dispute"
+      ],
+      "status": "按本人实际情况核实"
+    },
+    {
+      "platform": "MakerWorld",
+      "tier": "线索与作品",
+      "kind": "现货或激励",
+      "position": "验证题材与打印反馈；下载、积分、会员许可与实际到账分别记录。",
+      "entry": "https://makerworld.com/en",
+      "browse": "",
+      "fit": "适合做Bambu打印受众的现货和曝光，不适合直接收定制单",
+      "eligibility": "普通模型可公开上传；Exclusive Model Program需账号累计100 prints；商业许可会员需200 followers、600 prints且近90天无违规",
+      "credential": "商业许可会员官方写PayPal为唯一支付系统；Exclusive现金提现的支付商未在公开公告说明",
+      "remote": "免费数字下载和打印配置；普通上传无客户定制brief；Maker Market实体打印仍处beta",
+      "trade": "以免费现货下载、平台积分/奖励为主；Exclusive Points可按规则提现，不是买方直接购买作品价",
+      "fees": "普通上传/下载免费；商业许可会员平台费10%+支付方费；普通奖励费率未公开，不猜",
+      "ai": "官方论坛允许辅助工具，反对误导性 AI 封面与低质量批量上传。须复核可打印质量和披露要求。",
+      "blocker": "提现/商业许可依赖PayPal；有100 prints或200 followers+600 prints门槛；没有常规定制接单",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://makerworld.com/en",
+        "https://blog.bambulab.com/exclusive-model-program-cash-rewards-and-copyright-support/",
+        "https://blog.bambulab.com/empowering-our-creators-with-new-commercial-license-membership/",
+        "https://blog.bambulab.com/first-time-together-makerworld-makers-from-across-the-u-s-meet-in-san-jose/",
+        "https://blog.bambulab.com/just-make-things-makerworlds-first-official-merch-collection-goes-live-on-crowdfunding/",
+        "https://blog.bambulab.com/introducing-makerworld-crowdfunding-feature/",
+        "https://forum.bambulab.com/t/our-thoughts-on-the-recent-discussion-regarding-ai-generated-models/114056"
+      ],
+      "status": "按本人实际情况核实"
+    },
+    {
+      "platform": "VGen",
+      "tier": "条件满足再试",
+      "kind": "约稿服务",
+      "position": "个人角色、头像和 VTuber 约稿，受邀资格与本人收款条件优先。",
+      "entry": "https://vgen.co/for-artists",
+      "browse": "",
+      "fit": "已有3D模型、VTuber和3D打印委托，适合Blender",
+      "eligibility": "可建账号；卖家需 Artist Invite Code；支持3D模型等数字服务",
+      "credential": "中国列入支持国家但仅PayPal；卖家访问还需邀请码",
+      "remote": "支持请求/提案、分阶段付款、数字交付与永久文件存储",
+      "trade": "可直接接定制单；不是实体发货平台",
+      "fees": "卖家5%服务费+支付处理；VGen Payments非美Stripe国际提现另1.5%-2.5%；PayPal按账户费率",
+      "ai": "官方不接受 AI 艺术。未明确将 AI 辅助编写的 Blender 脚本视为允许。发布前先就实际制作方式确认。",
+      "blocker": "大陆创作者需自备可收款PayPal且先取得邀请码；未假设PayPal资格",
+      "evidence": "按所列平台资料整理。个人收款路径与单笔规则待实测。",
+      "sources": [
+        "https://vgen.co/for-artists",
+        "https://help.vgen.co/hc/en-us/articles/12820094917655-What-are-VGen-s-fees",
+        "https://help.vgen.co/hc/en-us/articles/40469294324503-Which-countries-does-VGen-support",
+        "https://help.vgen.co/hc/en-us/articles/12882944163991-AI-Policy",
+        "https://help.vgen.co/hc/en-us/articles/12758889287703-4-Set-up-your-payouts",
+        "https://help.vgen.co/hc/en-us/articles/12820045188119-How-does-the-VGen-commission-system-work"
+      ],
+      "status": "按本人实际情况核实"
+    }
+  ],
+  "search": [
+    {
+      "title": "打印小件",
+      "zh": "个性化 钥匙扣 浮雕 定制 STL",
+      "en": "custom keychain · personalized relief · printable STL",
+      "accept": "毫米尺寸、字体许可、挂环厚度、单壳、切片与实物边界",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "车模与微缩件",
+      "zh": "1:64 车壳 分件 树脂 微缩模型",
+      "en": "1/64 scale body shell · miniature vehicle · resin STL",
+      "accept": "轴距、轮位、壁厚、玻璃和格栅分件、试印人及商用权",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "宠物纪念",
+      "zh": "宠物摆件 照片 纪念 雕塑 模型",
+      "en": "pet sculpture from photos · custom pet figurine · memorial bust",
+      "accept": "正侧背细节、姿态、毛发抽象程度、底座、打印或彩模",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "个人房间",
+      "zh": "房间布局 小户型 三维 效果图",
+      "en": "bedroom layout · interior visualization · render from floor plan",
+      "accept": "基准尺寸、家具清单、机位和展示用途",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "轻量化",
+      "zh": "GLB 减面 贴图 压缩 模型修复",
+      "en": "optimize GLB · retopology · reduce polycount · texture baking",
+      "accept": "体积上限、三角形、贴图、透明、枢轴与终端试开",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "模型修复",
+      "zh": "STL 修补 封闭 非流形 反面",
+      "en": "mesh repair · watertight STL · fix non-manifold",
+      "accept": "错误清单、最大改动量、单位、切片记录",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "独立游戏道具",
+      "zh": "低模 道具 贴图 PBR",
+      "en": "game-ready prop · low-poly · real-time PBR · Blender",
+      "accept": "面数、UV、引擎、骨架、授权和贴图规格",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "透明背景渲染",
+      "zh": "产品 白底图 透明图 棚拍 旋转展示",
+      "en": "product render · transparent PNG · turntable · exploded view",
+      "accept": "已有模型、镜头、分辨率、帧率、材质、音轨和源工程",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "人像公仔",
+      "zh": "个人公仔 头像 Q版 定制",
+      "en": "custom figurine · stylized portrait · chibi sculpt · miniatura personalizada",
+      "accept": "肖像许可、个数、单色或多色、支撑结构及底座",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "桌游道具",
+      "zh": "桌游地形 微缩件 棋子 打印",
+      "en": "tabletop miniature · dice tray · terrain · original miniatures",
+      "accept": "原创题材、最小特征、拆件、比例和销售范围",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "饰品概念",
+      "zh": "首饰 可视化 纪念戒指 概念",
+      "en": "custom jewelry visualization · ring render · pendant concept",
+      "accept": "展示图、打印和铸造文件分层；戒围、细节、原生软件和生产审核",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    },
+    {
+      "title": "独立作者委托",
+      "zh": "虚拟形象 贴图 道具 定制",
+      "en": "VR avatar accessory · custom retexture · artist commission",
+      "accept": "平台规则、素材包改编权、客户端版本、商用或转售、是否需全手工",
+      "kind": "个人定制",
+      "note": "直接搜交付物和用途，优先筛选能远程交数字文件的明确需求。"
+    }
+  ],
+  "fees": [
+    {
+      "platform": "米画师",
+      "topic": "资格与提现",
+      "title": "4 张原创作品申请，实名收款并核税费",
+      "detail": "审核通过才可应征、开橱窗。正常条件下提现申请 T+1 个工作日内审核，T+2 个工作日内到账，依收款账户通知核实。三维品类与 AI 脚本仍需另核。",
+      "sources": [
+        "https://www.mihuashi.com/terms/painter",
+        "https://www.mihuashi.com/terms/vat-declaration",
+        "https://www.mihuashi.com/terms/mihuashi"
+      ],
+      "evidence": "登录前可读官方规范。"
+    },
+    {
+      "platform": "CGTrader",
+      "topic": "授权边界",
+      "title": "Resell 标签不能证明买家打算销售模型",
+      "detail": "项目条款第 6.4 节涉及买方允许设计方在商城上架。另问买方自用、商业使用、实物销售、数字再分发，以及独占条款。客户提供的素材按第 4、5 节管理，不并入作品库。",
+      "sources": [
+        "https://www.cgtrader.com/pages/3d-projects-agreement"
+      ],
+      "evidence": "官方项目条款第 4 至 6 节。"
+    },
+    {
+      "platform": "CGTrader",
+      "topic": "定制项目",
+      "title": "按 10% 计，单项佣金最高 US$20",
+      "detail": "收益表第 2.1 节优先。推广页仍写 5%，核本人报价框。模型商城和定制项目分开。",
+      "sources": [
+        "https://www.cgtrader.com/pages/earnings-and-payout-schedule",
+        "https://www.cgtrader.com/3d-modeling-jobs/find-freelance-projects",
+        "https://www.cgtrader.com/pages/3d-projects-agreement"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "CGTrader",
+      "topic": "首笔收款",
+      "title": "验收、应付、提现三步分开",
+      "detail": "上传或更新付款协议后，平台提示 10 个工作日内审核。定制项目按收益表第 2.2 节，成功完成 20 天后应付，通常周三处理，非工作日顺延。先通过付款协议和身份审核。第 1.1 节的新卖家审核后 20 天首款条件写在商城模型销售下，是否适用于本笔定制另核。银行到账另记。",
+      "sources": [
+        "https://www.cgtrader.com/pages/earnings-and-payout-schedule",
+        "https://help.cgtrader.com/hc/en-us/articles/360015212138-When-will-you-review-my-payment-agreement",
+        "https://help.cgtrader.com/hc/en-us/articles/360015212278-Payment-agreement-What-is-it-and-how-to-fill-it-in",
+        "https://help.cgtrader.com/hc/en-us/articles/360015145117-I-just-sold-my-model-When-will-I-get-paid"
+      ],
+      "evidence": "官方收益表和付款协议说明。实际结算按账户通知确认。"
+    },
+    {
+      "platform": "Workana",
+      "topic": "闲置账号",
+      "title": "未登录满 12 个月有维护费条款",
+      "detail": "官方条款列出每月 15 美元，最长一年，还涉及余额与长期闲置账号关闭。开通前逐项核对账户适用条件。",
+      "sources": [
+        "https://help.workana.com/hc/en-us/articles/360041499974-WORKANA-TERMS-AND-CONDITIONS"
+      ],
+      "evidence": "公开服务条款 Inactive Accounts。"
+    },
+    {
+      "platform": "Fiverr",
+      "topic": "订单结算",
+      "title": "一般订单卖方获 80%，通常有 14 天清算期",
+      "detail": "客户下单或接受定制报价，经平台正式交付后进入验收，再按账户清算期与提现方式核算。",
+      "sources": [
+        "https://help.fiverr.com/hc/en-us/articles/34069565843985-How-Fiverr-works-for-freelancers",
+        "https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "Freelancer.com",
+      "topic": "闲置与投标",
+      "title": "连续 6 个月未登录后，闲置月费最高 US$25",
+      "detail": "重新激活后可申请退费。部分投标需要至少 20 美元可用余额，具体看项目。",
+      "sources": [
+        "https://www.freelancer.com/feesandcharges",
+        "https://www.freelancer.com/about/terms"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "几何芯",
+      "topic": "定制与打印分成",
+      "title": "设计师入驻和保证金标为零，打印分佣和定制抽成分开核对",
+      "detail": "打印分佣起点不能当作模型定制扣点。下载、打印、独家及提现按签约页核对。",
+      "sources": [
+        "https://www.jhx3d.com/designer/join",
+        "https://www.jhx3d.com/designer/center"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "Upwork",
+      "topic": "用途",
+      "title": "仅限商业用途",
+      "detail": "用户协议禁止私人消费使用，仅作为行业样本观察。",
+      "sources": [
+        "https://www.upwork.com/legal#useragreement"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "Useme",
+      "topic": "账户",
+      "title": "Flex 默认免账户管理和维护费",
+      "detail": "逐单结算扣费按币种和方案核对。Comfort 为付费订阅，办理前分别确认。",
+      "sources": [
+        "https://help.useme.com/en/useme-terms-and-conditions"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "Ko-fi Commissions",
+      "topic": "佣金",
+      "title": "免费版定制交易平台服务费 5%",
+      "detail": "支付服务商另计。先确认所在地、年龄及收款能力。",
+      "sources": [
+        "https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    },
+    {
+      "platform": "Cults3D",
+      "topic": "数字下载",
+      "title": "付费模型卖家获销售净价 80%",
+      "detail": "现货下载与按需建模不是同一收入模式，另核延迟结算和提现。",
+      "sources": [
+        "https://cults3d.com/en/upload",
+        "https://cults3d.com/en/questions"
+      ],
+      "evidence": "本次公开资料复核，实际账号和订单规则优先。"
+    }
+  ],
+  "rules": [
+    {
+      "name": "普通数字作品",
+      "label": "可评估",
+      "scope": "效果图、数字摆件、产品短片和普通静态模型",
+      "route": "可先按个人数字内容服务评估。Blender 可用于商业创作。",
+      "rule": "软件许可、第三方素材许可和业务行业许可分别核对。普通美术作品不会因使用 Blender 自动成为工程设计。",
+      "check": "确认输入来源、可用范围、发布媒介、编辑权及是否允许转售。",
+      "sources": [
+        "https://www.blender.org/about/license/",
+        "https://www.blender.org/support/faq/",
+        "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+      ]
+    },
+    {
+      "name": "空间与 BIM 展示",
+      "label": "可评估",
+      "scope": "按客户已有资料制作房间可视化、展览或漫游",
+      "route": "只约定可视化和演示动作。若要求专业工程设计或承担技术结论，转对应单位复核。",
+      "rule": "《建设工程勘察设计管理条例》对勘察设计活动实行资质管理。是否属于该类活动取决于内容和用途，不能只看 BIM 后缀。",
+      "check": "问清是否作为施工、报审、算量、竣工或签章依据；若要求 RVT、RFA 可编辑，另需对应软件和验证。",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_7aebb685f7b94720bfdccf8ac71541c9.html",
+        "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2023/art_17339_775487.html"
+      ]
+    },
+    {
+      "name": "工程设计及签章",
+      "label": "转专业",
+      "scope": "施工图、报建、结构及机电等专业设计责任",
+      "route": "由符合相应资质和业务范围的单位及相关执业人员承担。",
+      "rule": "建设工程勘察、设计的单位资质和相应执业要求需按项目核实。能建网格或持有软件培训证，不代表可出具签章成果。",
+      "check": "核项目所在地、专业、设计阶段、承担单位与签字权限。不得借章或以演示模型替代正式设计文件。",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_7aebb685f7b94720bfdccf8ac71541c9.html",
+        "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2023/art_17339_775487.html",
+        "https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763836.html"
+      ]
+    },
+    {
+      "name": "测绘与地理数据",
+      "label": "转专业",
+      "scope": "实地测量、地理坐标采集、测绘成果和地图公开发布",
+      "route": "先判断是否落入测绘、地图发布及地理信息相关管理范围，涉及专业活动转具备对应条件的单位。",
+      "rule": "普通按图室内效果表现和具有测量、定位或地图用途的成果分别判断。",
+      "check": "核数据合法来源、测量方法、资质范围、坐标体系、可上传地点、成果接收方与适用发布审查。",
+      "sources": [
+        "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/ldbjchxgfl/202303/P020230313535012030290.pdf",
+        "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313586382250479.pdf"
+      ]
+    },
+    {
+      "name": "打印与专业部件",
+      "label": "按用途核实",
+      "scope": "纪念物 STL、代工打印、功能件、医疗或特种设备相关成果",
+      "route": "普通非安全关键摆件可按数字网格交付。承压、医疗用途或安全关键部件转专业审核。",
+      "rule": "特种设备、医疗器械各有适用范围和监管要求。实际功能、生产环节和风险决定资质及检验。",
+      "check": "先约定 STL 单位、薄壁、装配间隙、支撑、分件；切片和样件试印另约。网格闭合只能证明部分几何条件。",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html",
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70607fc4160041a383e68ff6bfb2826f.html"
+      ]
+    },
+    {
+      "name": "个人经营",
+      "label": "核登记与税务",
+      "scope": "偶发小单与跨平台持续经营",
+      "route": "按网络交易经营的实际情况核对市场主体登记、信息公示、发票和税务。准备规模化经营时提前核实所在地和平台要求。",
+      "rule": "《网络交易监督管理办法》第八条列出个人网络交易年累计不超过 10 万元的免登记情形。同一经营者跨平台多店合并计算，涉及依法须许可的零星交易仍应登记。另有法定豁免条件。《电子商务法》第十、十一条分别规定登记和纳税义务。",
+      "check": "不要把金额阈值当作免税线或所有类目的免证承诺。区分交易额与实际利润；持续记录各店年度交易总额。",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html",
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2025/art_4b47c79b8d994a42bba4835997688faa.html"
+      ]
+    },
+    {
+      "name": "知识产权与肖像",
+      "label": "核授权",
+      "scope": "照片、肖像、品牌标识、客户自购模型包、字体和纹理",
+      "route": "核清谁有权授权外包处理、复制、修改、商用、转售、再许可或公开展示。",
+      "rule": "著作权、肖像及素材许可各自独立。客户拥有一个文件并不必然拥有再分发权。",
+      "check": "保留来源和授权范围。转售、独占或源工程含第三方资产时逐项确认。客户照片与未公开素材不擅自发到外部生成工具。",
+      "sources": [
+        "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html"
+      ]
+    },
+    {
+      "name": "生成式 AI",
+      "label": "核授权",
+      "scope": "AI 辅助脚本、生成纹理、合成虚拟场景及公开传播",
+      "route": "先按平台和客户约定选择人工、辅助或生成流程。仅用 Blender 或程序化几何不能直接等同于生成式 AI 内容。",
+      "rule": "《人工智能生成合成内容标识办法》第十条要求用户使用网络信息传播服务发布生成合成内容时主动声明并使用平台标识功能。离线文件、辅助环节与公开传播按实际角色分别判断。",
+      "check": "记录用到的工具、素材是否外传、人工作了哪些校正、客户是否同意。保留适用标识，按规则披露，不将 AI 输出宣称为全手工。",
+      "sources": [
+        "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654685899683.htm"
+      ]
+    }
+  ],
+  "accounts": [],
+  "samples": [],
+  "leads": []
+}

@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "mini01",
+      "pools": [
+        "local"
+      ],
+      "devices": [
+        "CPU"
+      ],
+      "version": "4.5.3 LTS",
+      "workers": 1
+    },
+    {
+      "id": "mini02",
+      "pools": [
+        "local"
+      ],
+      "devices": [
+        "CPU"
+      ],
+      "version": "4.5.3 LTS",
+      "workers": 1
+    },
+    {
+      "id": "desktop01",
+      "pools": [
+        "studio"
+      ],
+      "devices": [
+        "OPTIX"
+      ],
+      "version": "4.5.3 LTS",
+      "workers": 1
+    }
+  ],
+  "orders": [
+    {
+      "alias": "view01",
+      "project": "projects/preview",
+      "allowed": [
+        "mini01",
+        "mini02"
+      ]
+    },
+    {
+      "alias": "still02",
+      "project": "projects/hero",
+      "allowed": [
+        "desktop01"
+      ]
+    }
+  ]
+}

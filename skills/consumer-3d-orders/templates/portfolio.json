@@ -1,0 +1,184 @@
+{
+  "brand": "CLAWORLD 3D",
+  "intro": [
+    "三维建模与可视化",
+    "3D modelling & visualisation"
+  ],
+  "note": [
+    "在平台内发来有权使用的参考图、一个准确尺寸、用途和交期。先看一个角度的样稿，再确定细节和最终文件。本页为 AI 辅助编程、Blender 建模渲染的原创练习，未使用客户资料。",
+    "Send your own references, one verified dimension, intended use and deadline through the platform. We’ll agree on one preview angle before detailing the final files. These original studies use AI-assisted scripting and Blender. No client material is shown."
+  ],
+  "works": [
+    {
+      "category": [
+        "拆解动画",
+        "Exploded view"
+      ],
+      "title": [
+        "传动组件的四秒拆解",
+        "Inside the drive unit"
+      ],
+      "detail": [
+        "从完整外壳开始，沿轴线拉开两侧端盖，露出内部组件，再合拢回到起点。可以播放、暂停和拖动进度条。",
+        "The end caps slide apart to reveal the inner components, then return to the assembled position. Play, pause or scrub through the four-second loop."
+      ],
+      "formats": [
+        "MP4 · 1280 × 720 · 24 帧/秒　｜　GLB 动画",
+        "MP4 · 1280 × 720 · 24 fps  /  Animated GLB"
+      ],
+      "limit": [
+        "概念机构演示。未验证装配公差或齿轮啮合。",
+        "A visual concept. Mechanical tolerances and gear meshing have not been validated."
+      ],
+      "image": "media/drive.png",
+      "video": "media/drive.mp4",
+      "print_detail": [
+        "外壳沿轴线展开，露出内部组件，再合拢复位。四秒循环用一个固定机位交代各零件的位置。",
+        "The end caps slide apart and return in a four-second loop. A fixed camera keeps each component in view."
+      ],
+      "print_formats": [
+        "四秒循环动画   /   静音成片和可旋转模型",
+        "MP4   /   1280 × 720 at 24 fps   /   Animated GLB"
+      ]
+    },
+    {
+      "category": [
+        "照片纪念品",
+        "Photo keepsake"
+      ],
+      "title": [
+        "山湖相框的正与背",
+        "A frame for a favourite photo"
+      ],
+      "detail": [
+        "按照片尺寸调整取景窗口和背槽。左图为装入示意画后的正面，右图为同一框体的背面。已核对三种规格，展示款适配 63 × 88 毫米纸卡。",
+        "The opening and rear recess are sized for the picture. The left view shows the frame with an illustrative landscape. The right shows its open back. Three sizes were checked digitally. This one is for a 63 × 88 mm card."
+      ],
+      "formats": [
+        "单件框体 81 × 106 × 4.8 mm　｜　STL · GLB · PNG",
+        "One frame  /  81 × 106 × 4.8 mm  /  STL · GLB · PNG"
+      ],
+      "limit": [
+        "背面需另配背纸或胶带。画芯和金色线条仅供展示，STL 未试印。",
+        "Backing or tape is needed. Artwork and gold lines are for display only. No test print has been made."
+      ],
+      "image": "media/frame.png",
+      "print_detail": [
+        "为 63 × 88 毫米纸卡留出背槽，正面净窗为 59 × 84 毫米。右图展示同一框体的背面。",
+        "The recess fits the nominal size of a 63 × 88 mm card. The opening measures 59 × 84 mm. The right view shows the back."
+      ],
+      "print_formats": [
+        "单件框体   /   背槽 63.6 × 88.6 mm",
+        "81 × 106 × 4.8 mm   /   STL · GLB · PNG"
+      ]
+    },
+    {
+      "category": [
+        "纪念品定制",
+        "Custom keepsake"
+      ],
+      "title": [
+        "跑车侧影浮雕吊牌",
+        "Roadster relief tag"
+      ],
+      "detail": [
+        "把车窗、车身轮廓与两只轮毂做成有高低差的浮雕，左侧留出挂孔。用同一份网格核对预览模型和打印文件的尺寸。",
+        "The windows, body and wheels are sculpted at different depths, with an integrated hanging loop. The preview and print mesh were checked against the same physical dimensions."
+      ],
+      "formats": [
+        "83 × 36 × 6.52 mm　｜　STL · GLB · PNG",
+        "83 × 36 × 6.52 mm  /  STL · GLB · PNG"
+      ],
+      "limit": [
+        "单壳网格已回读。图中颜色用于展示，STL 不带颜色。尚未实机试印。",
+        "One closed shell, checked on reimport. Colours are illustrative and not stored in the STL. The part has not been test printed."
+      ],
+      "image": "media/tag.png",
+      "print_detail": [
+        "车窗、车身和轮毂用不同高度的浮雕表现，左侧留出挂孔。预览模型和打印文件按同一组尺寸核对。",
+        "Relief at different heights picks out the windows, body and wheels. The preview and print mesh share the same dimensions."
+      ],
+      "print_formats": [
+        "单壳网格   /   6,700 个三角面",
+        "83 × 36 × 6.52 mm   /   STL · GLB · PNG"
+      ]
+    },
+    {
+      "category": [
+        "空间陈列",
+        "Room visualisation"
+      ],
+      "title": [
+        "一人书房的午后",
+        "Afternoon in a study"
+      ],
+      "detail": [
+        "让木书桌、亚麻座椅和书架围出一处安静的阅读角。先确认家具的位置和体量，再比较木色、织物和室内光线。",
+        "A walnut desk, linen chair and shelving frame a quiet reading corner. The layout and scale are agreed first, followed by wood tones, textiles and lighting."
+      ],
+      "formats": [
+        "PNG · 1800 × 1200　｜　可另约 Blender 源文件",
+        "PNG · 1800 × 1200  /  Blender source by agreement"
+      ],
+      "limit": [
+        "原创空间概念。仅供家具陈列参考，无施工或结构图纸。",
+        "An original furnishing study for visual reference. No construction or structural drawings are included."
+      ],
+      "image": "media/studio.png",
+      "print_detail": [
+        "让书桌、亚麻座椅和书架围成阅读角。先定家具位置与比例，再用窗边的光线比较木纹与织物。",
+        "A desk, linen chair and shelves frame a reading corner. Daylight brings out the grain of the wood and the texture of the fabric."
+      ],
+      "print_formats": [
+        "按约定机位出图，可另约 Blender 源文件",
+        "PNG   /   1800 × 1200   /   Blender source by agreement"
+      ]
+    }
+  ],
+  "print_steps": [
+    {
+      "title": [
+        "发来参考和数量",
+        "References and quantity"
+      ],
+      "body": [
+        "请发有权使用的参考图或模型，标出要做的部分和件数。",
+        "Share your own photos, sketches or model on the platform. Mark the parts you need and how many."
+      ]
+    },
+    {
+      "title": [
+        "说明用途和尺寸",
+        "Use and scale"
+      ],
+      "body": [
+        "告诉我用来看效果、编辑还是打印，并标一个准确尺寸和单位。",
+        "Is it for viewing, editing or printing? Include one verified measurement and its unit."
+      ]
+    },
+    {
+      "title": [
+        "列出交付文件",
+        "Files and rights"
+      ],
+      "body": [
+        "注明格式、软件，以及是否要源文件、商用或转售权。",
+        "List the file types, target software and any source files, commercial use or resale rights you need."
+      ]
+    },
+    {
+      "title": [
+        "约好交期和预算",
+        "Timing and budget"
+      ],
+      "body": [
+        "给出截止时间、时区和预算。报价会列明修改和验收办法。",
+        "Give a deadline, time zone and budget. The quote will cover the preview, revisions and acceptance checks."
+      ]
+    }
+  ],
+  "print_note": [
+    "四件样品均为原创，用 AI 辅助编写脚本，在 Blender 中建模和渲染。未使用客户资料。请在平台内沟通，由双方先约定制作方式和文件用途。",
+    "The four studies use AI-assisted scripting and Blender, with no client material. Please keep requests on the platform so we can agree on the process and usage rights before work begins."
+  ]
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none';base-uri 'none';form-action 'none'">
+<title>个人三维商单 · Claworld</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#172e31;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}a{color:#076a62;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}button,select,input,textarea{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d9872d;outline-offset:3px}
+header{background:#102d31;color:#f4f7eb}.bar,.wrap{width:92%;max-width:1340px;margin:auto}.bar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.bar strong{font-weight:680;letter-spacing:.03em;display:flex;align-items:center;gap:12px}.bar strong svg{width:31px;color:#d1ea98}.muted,small{color:#596d6d;font-size:13px}.bar small{color:#c3d6cc;font-size:13px}.tabs{background:#fff;position:sticky;top:0;z-index:3;box-shadow:0 1px 0 #102d3117}.tabs .wrap{display:flex;gap:25px;overflow:auto;scrollbar-width:thin}.tabs button{white-space:nowrap;border:0;background:none;border-bottom:3px solid transparent;padding:17px 0 13px;color:#486568;font-size:15px;font-weight:620}.tabs button.on{color:#095a51;border-color:#13776c}.wrap.main{padding:26px 0 65px;min-height:66vh}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;border-radius:16px;overflow:hidden;background:#12363c;color:white;border:0}.hero>div{display:flex;flex-direction:column;justify-content:center;padding:34px 38px}.hero img{display:block;width:100%;height:100%;max-height:366px;object-fit:cover;object-position:50% 50%}.hero h1{font-size:clamp(23px,2.3vw,34px);line-height:1.36;margin:.4em 0 .3em;letter-spacing:.01em}.hero p{margin:5px 0 18px;color:#d1e5df;max-width:39em}.hero a{color:#d0ebb0}.hero.noimg{grid-template-columns:1fr}.tag{font-size:12px;font-weight:630;letter-spacing:.15em;color:#b9e7a6}.hero .buttons{margin:0}.btn{padding:8px 16px;border:1px solid #b4c9c4;border-radius:8px;background:white;font-weight:600;font-size:14px;color:#185754;text-decoration:none;display:inline-block}.btn.mainact{background:#d4eda1;border-color:#d4eda1;color:#163b32}.buttons,.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{min-width:0;border-radius:12px;border:1px solid #dce4df;background:#fff;padding:15px 20px}.stat b{display:block;font-size:26px;line-height:1.36;font-weight:650;font-variant-numeric:tabular-nums}.stat span{color:#5d7270;font-size:13px}.summary{display:flex;align-items:baseline;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:27px 0 14px}h2,h3,p{margin:0}h2{font-weight:650;font-size:22px;letter-spacing:.01em;line-height:1.48}h3{font-size:17px;font-weight:650;line-height:1.54}p+p{margin-top:10px}.summary:first-child{margin-top:0}.notice{border-left:4px solid #c98b37;background:#fff7e2;padding:14px 18px;color:#6e4a20;border-radius:0 8px 8px 0;margin:15px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}.card,details,.sheet{background:white;border:1px solid #dce3dd;border-radius:12px;overflow:hidden}.card{display:flex;flex-direction:column;gap:9px;padding:20px;align-items:flex-start}.card p{white-space:pre-line}.card .links{margin-top:auto;padding-top:8px}.links{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:14px}.pill{display:inline-block;font-size:12px;font-weight:610;background:#e6efed;color:#2d5a5a;padding:3px 9px;white-space:nowrap;border-radius:6px}.good{color:#166543;background:#e3f2e2}.watch{color:#925814;background:#fff0d6}.low{color:#606969;background:#eef0ef}.toolbar input,.toolbar select,.form input,.form select{min-width:0;background:white;border:1px solid #c4d1ce;padding:10px 12px;border-radius:8px}.toolbar input{flex:1;min-width:min(210px,100%)}.toolbar select{max-width:100%}.form label{font-size:14px;color:#526766}.form input,.form select{width:100%;margin-top:5px;font-size:16px;color:#122f32}.form{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+details{margin:9px 0}summary{padding:15px 19px;display:flex;align-items:center;gap:12px;list-style:none;line-height:1.55}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:20px;color:#47716f;margin-left:auto}details[open] summary:after{content:'−'}summary strong{min-width:155px;max-width:320px}summary .excerpt{flex:1;color:#4f6564;font-size:14px}details[open] summary{background:#f5faf8}details .inside{padding:18px 22px;border-top:1px solid #e5eae5;overflow-wrap:anywhere}dl{margin:0 0 13px;display:grid;grid-template-columns:105px 1fr;gap:11px 16px}dt{font-size:14px;color:#566c6b;font-weight:550}dd{margin:0;white-space:pre-line}pre{font:15px/1.74 inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}pre,textarea{font-family:inherit}.sheet{padding:22px}.empty{text-align:center;padding:32px;color:#617574}.counter{font-size:14px;color:#5b706f;margin:0 0 8px}.stage{font-size:13px;color:#11705e;font-weight:700;letter-spacing:.08em}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.copy{margin-top:10px}.copytext{width:100%;background:#f6f9f7;border:1px solid #dce4df;border-radius:8px;margin:12px 0 4px;padding:14px;min-height:132px;line-height:1.7;resize:vertical}footer{font-size:13px;border-top:1px solid #dbe3dd;color:#526767;padding:18px 0 35px}.card .price{font-size:18px;color:#125548;font-weight:650}.trow{display:grid;grid-template-columns:1fr 1fr;gap:15px}.mono{font-variant-numeric:tabular-nums}.sheet h3{margin-bottom:12px}.result{background:#12363c;color:#fff}.result .muted{color:#c4d8d1}.result .stat{color:#193f40}.result p strong{color:#d4eda1}.blank{font-family:inherit;white-space:pre-wrap;line-height:1.7}
+@media(max-width:850px){.bar,.wrap{width:93%}.bar{height:62px}.bar strong{font-size:14px}.bar small{font-size:11px}.tabs .wrap{gap:20px}.hero,.trow{grid-template-columns:1fr}.hero>div{padding:24px}.hero img{height:auto;max-height:320px}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat b{font-size:23px}.wrap.main{padding-top:18px}.form{grid-template-columns:1fr 1fr}summary{align-items:flex-start;gap:8px;flex-wrap:wrap}summary strong{min-width:0;max-width:75%}summary .excerpt{flex:auto;width:100%;order:5}summary:after{line-height:1.2}dl{grid-template-columns:1fr;gap:3px}dd{margin:0 0 9px}.sheet{padding:16px}.summary{gap:6px}h2{font-size:20px}.toolbar{gap:8px}.bar strong svg{width:24px}.bar small span{display:none}}
+@media print{header,nav,.buttons,.toolbar,button,footer{display:none!important}details{break-inside:avoid}details .inside{display:block!important}.hero{color:#12363c;background:white}.hero p{color:#12363c}}
+</style>
+<header><div class="bar"><strong><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 2 29 9v14l-13 7-13-7V9L16 2Zm0 28V16L3 9m13 7 13-7M9.5 5.5l13 7V19"/></svg>CLAWORLD　/　个人三维商单</strong><small id="when"></small></div></header>
+<nav class="tabs" aria-label="工作台页面"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap main" id="view"></main>
+<footer class="wrap">本地离线版 · 仅供内部决策。点击外部链接才会打开平台。页面不会发信、报单、上传文件或付款。</footer>
+<script>
+const D=/*__MARKET_DATA__*/null
+const $=id=>document.getElementById(id)
+const e=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+const a=(url,title,local=false)=>{
+ if(typeof url!=='string'||!(local?/^(?:\.\.?\/)[^\\\x00-\x1f]+$/.test(url):/^https?:\/\/[^/]/i.test(url)))return ''
+ return '<a href="'+e(url)+'" target="_blank" rel="noreferrer noopener">'+e(title)+'</a>'
+}
+const links=(urls=[])=>'<div class="links">'+[...new Set(urls)].filter(Boolean).map((u,i)=>a(u,'来源 '+(i+1))).join('')+'</div>'
+const tag=(s,kind='')=>'<span class="pill '+kind+'">'+e(s)+'</span>'
+const title=(s,t='')=>'<div class="summary"><h2>'+e(s)+'</h2><small>'+e(t)+'</small></div>'
+const fields=rows=>'<dl>'+rows.filter(r=>r[1]!==''&&r[1]!=null).map(r=>'<dt>'+e(r[0])+'</dt><dd>'+e(r[1])+'</dd>').join('')+'</dl>'
+const expand=(h,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+h+'</summary><div class="inside">'+body+'</div></details>'
+const stats=items=>'<div class="stats">'+items.map(x=>'<div class="stat"><b>'+e(x[0])+'</b><span>'+e(x[1])+'</span></div>').join('')+'</div>'
+const note=s=>'<div class="notice">'+e(s)+'</div>'
+const tabs=[['home','开工页'],['map','接单渠道'],['jobs','需求样本'],['intake','录入新单'],['quote','净收入试算'],['flow','接单流程'],['rules','资质与授权'],['words','搜词与模板'],['fees','费率依据']]
+const jump=(k,t)=>'<button class="btn mainact" data-page="'+k+'">'+e(t)+'</button>'
+const view=$('view')
+$('when').innerHTML='<span>资料截止　</span>'+e(D.asof||'待更新')
+let active=''
+let calcState={}
+function account(x){return '<article class="card">'+tag(x.stage,x.state==='active'?'good':'watch')+'<h3>'+e(x.platform)+'</h3><p>'+e(x.detail)+'</p><p class="muted">'+e(x.next)+'</p><div class="links">'+a(x.url,'继续办理 ↗')+a(x.help,'规则说明 ↗')+'</div></article>'}
+function home(){
+ const lead=D.leads[0]
+ view.innerHTML='<section class="hero '+(D.cover?'':'noimg')+'"><div><span class="tag">3D　/　COMMISSION DESK</span><h1>'+e(D.headline||'先定用途和验收，再算到手收入')+'</h1><p>'+e(D.intro||'从远程可交付的数字模型开始。明确客户用途、文件格式、授权、付款与修改次数。')+'</p><div class="buttons">'+jump('jobs','查看需求')+jump('quote','核算报价')+'</div></div>'+(D.cover?'<img alt="本地原创的产品拆解样件" src="'+e(D.cover)+'">':'')+'</section>'+
+ stats([[D.channels.length,'渠道记录，含待核与分流'],[D.samples.length+D.leads.length,'样本记录，含历史与卖方挂牌'],[D.accounts.filter(x=>x.verified).length,'已验证邮箱的基础账号'],[D.accounts.filter(x=>x.payout).length,'收款路径已实测']])+
+ (D.summary?note(D.summary):'')+(lead?title('先看这条需求','按平台当时显示，申请前重新核实')+renderLead(lead,true):'')+
+ (D.artifacts?.length?title('自己的样件与工作文件','仅本地打开')+'<div class="sheet links">'+D.artifacts.map(x=>a(x.path,x.label,true)).join('')+'</div>':'')+
+ title('平台开户进度','可浏览、可报价、可收款分开记录')+'<div class="cards">'+D.accounts.map(account).join('')+'</div>'+
+ title('建议服务菜单','按当前能力和平台权限逐项核实')+'<div class="cards">'+D.cards.filter(x=>x.kind==='服务').map(x=>'<article class="card">'+tag(x.kind,'good')+'<h3>'+e(x.title)+'</h3><p>'+e(x.brief)+'</p>'+jump('words','查看交付与回复模板')+'</article>').join('')+'</div>'
+}
+function channel(x){
+ const body=fields([['当前定位',x.position],['账号状态',x.status],['适合方向',x.fit],['准入',x.eligibility],['认证与资质',x.credential],['远程程度',x.remote],['交易方式',x.trade],['费用口径',x.fees],['AI 要求',x.ai],['待核与限制',x.blocker],['证据范围',x.evidence]])
+ return expand('<strong>'+e(x.platform)+'</strong>'+tag(x.tier||'待核',x.tier==='优先'?'good':x.tier==='条件满足再试'?'watch':'low')+'<span class="excerpt">'+e(x.position||x.fit||'待核')+'</span>',
+ body+'<div class="links">'+a(x.entry,'平台入口 ↗')+a(x.browse,'查看需求 ↗')+'</div>'+links(x.sources))
+}
+function renderLead(x,open=false){
+ return expand('<strong>'+e(x.platform)+'</strong>'+tag(x.type||'记录',x.live?'good':'low')+'<span class="excerpt">'+e(x.title)+'</span><b class="mono">'+e(x.price||'待询价')+'</b>',
+ fields([['页面状态',x.status],['排查建议',x.action],['申请人数',x.applicants],['报价提示',x.earnings],['原因与范围',x.extra],['证据类型',x.evidence]])+
+ (x.reply?'<textarea class="copytext" readonly aria-label="询单草稿">'+e(x.reply)+'</textarea><button class="btn copy">复制草稿</button> ':'')+'<div class="links">'+a(x.url,'查看原始项目 ↗')+a(x.case,'本地记录',true)+'</div>',open)
+}
+function search(rows,keys,render,placeholder){
+ const distinct=k=>[...new Set(rows.map(x=>x[k]).filter(Boolean))]
+ view.insertAdjacentHTML('beforeend','<div class="toolbar"><input type="search" id="find" aria-label="搜索" placeholder="'+e(placeholder)+'">'+keys.map(([k,t])=>'<select data-key="'+k+'" aria-label="'+e(t)+'"><option value="">全部'+e(t)+'</option>'+distinct(k).map(z=>'<option>'+e(z)+'</option>').join('')+'</select>').join('')+'<button class="btn" id="reset">重置</button></div><div class="counter" id="count" role="status"></div><div id="list"></div>')
+ const filters=[...view.querySelectorAll('select[data-key]')]
+ const refresh=()=>{
+   const q=$('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+   const arr=rows.filter(x=>filters.every(z=>!z.value||x[z.dataset.key]===z.value)&&q.every(w=>Object.values(x).flat().join(' ').toLowerCase().includes(w)))
+   $('count').textContent='显示 '+arr.length+' / '+rows.length+' 条'
+   $('list').innerHTML=arr.map(x=>render(x)).join('')||'<div class="empty">没有匹配结果，调整筛选后再试。</div>'
+ }
+ $('find').oninput=refresh
+ filters.forEach(x=>x.onchange=refresh)
+ $('reset').onclick=()=>{filters.forEach(x=>x.value='');$('find').value='';refresh()}
+ refresh()
+}
+function map(){view.innerHTML=title('接单渠道','展开查看资质、交易、收费与 AI 规则')+'<p>优先级按个人能否远程完成和是否有实际需求排列。平台允许个人服务商，不代表每位买方都是个人。</p>';search(D.channels,[['tier','优先级'],['kind','方式'] ],channel,'搜索平台、格式、国家或提现方式')}
+function jobs(){view.innerHTML=title('需求和挂牌样本','预算、卖价、投标、成交分别记录')+note('只把明确的个人需求列为个人买方。历史记录用于判断工作量，不代表当前在招。不同币种、计价单位、实物与纯文件不能直接混算。');search([...D.leads,...D.samples],[['type','类型'],['platform','平台']],renderLead,'试试 车壳、打印、宠物、GLB、sculpt')}
+function feeTable(){view.innerHTML=title('费率与准入依据','费率变化时以本人订单页为准')+'<p>原表条目保留来源，新增条目注明复核方式。若规则口径冲突，先看具体交易类型与本人报价页。</p>';search(D.fees,[['platform','平台']],x=>expand('<strong>'+e(x.platform)+'</strong>'+tag(x.topic)+'<span class="excerpt">'+e(x.title)+'</span>',fields([['影响',x.detail],['资料口径',x.evidence]])+links(x.sources)),'搜索佣金、地区、保证金、投标、付款')}
+function flow(){view.innerHTML=title('从线索到实际到账','每个独立里程碑各建一条记录')+D.steps.map((x,i)=>expand('<span class="stage">'+String(i+1).padStart(2,'0')+'</span><strong>'+e(x.title)+'</strong><span class="excerpt">'+e(x.goal)+'</span>',fields([['操作',x.body],['记录',x.proof],['异常处理',x.blocker]]),i===0)).join('')+note('本工作台只显示资料。实际跟进用独立 Skill 的 desk.py 记录，平台操作、付款与出款以当时页面和流水为准。')}
+function rules(){view.innerHTML=title('资质与使用权','以下为大陆个人业务分流建议，其他地区另核属地规则')+'<p>先问“文件将用于什么动作”。可观看、可编辑、可制造、可签章代表不同交付责任。软件能力、平台准入、行业资质分别确认。</p>'+D.rules.map((x,i)=>expand('<strong>'+e(x.name||('方向 '+(i+1)))+'</strong>'+tag(x.label||'按用途判断',x.label==='可评估'?'good':'watch')+'<span class="excerpt">'+e(x.scope)+'</span>',fields([['建议',x.route],['依据',x.rule],['核对',x.check]])+links(x.sources),i===0)).join('')}
+function words(){
+ view.innerHTML=title('可复制的服务与询单文案','只保存在本页，复制后自行检查范围')+
+ D.cards.map((x,i)=>expand(tag(x.kind)+'<strong>'+e(x.title)+'</strong><span class="excerpt">'+e(x.brief)+'</span>','<textarea readonly class="copytext" aria-label="'+e(x.title)+'">'+e(x.text)+'</textarea><button class="btn copy">复制模板</button>',i===0)).join('')+title('中外文搜词','先搜成果名，再加软件和使用场景')
+ search(D.search,[['kind','范围']],x=>expand('<strong>'+e(x.title)+'</strong>'+tag(x.kind)+'<span class="excerpt">'+e(x.zh)+'</span>',fields([['中文',x.zh],['外文',x.en],['验收重点',x.accept],['口径',x.note]])+a(x.url,'实例 ↗')),'搜索用途、交付物或软件')
+}
+let draft={}
+function intake(){
+ const groups=[
+  ['线索与用途',[
+    ['id','内部编号，如 P-001'],['platform','平台'],['reference','项目号或公开链接'],['title','对象和数量'],
+    ['buyer','买方',[['unknown','待核'],['individual','个人'],['creator','独立创作者'],['business','企业采购']]],
+    ['service','服务类型',[['asset','展示资产'],['image','效果图'],['motion','动画'],['print','打印文件'],['repair','模型整理']]],
+    ['purpose','用途和受众'],['scope','责任范围',[['unknown','待核'],['visual','视觉展示'],['print_file','数字打印候选件'],['native','专业原生工程'],['regulated','受监管业务'],['physical','实物或到场']]],
+    ['intended_use','实际用途',[['unknown','待核'],['personal','个人使用'],['commercial','商业展示与内容'],['resale','实物或文件转售']]]
+  ]],
+  ['交付与授权',[
+    ['inputs','现有资料、尺寸和来源'],['formats','成果后缀，例 glb png'],['acceptance','谁用什么软件测什么'],
+    ['deadline','起算日、交期与时区'],['revision_rounds','包含几轮返修','number'],['license','许可原文摘要与独占范围'],
+    ['licensed_uses','许可包含的用途',[['','待核'],['personal','个人'],['commercial','商业展示'],['resale','转售'],['personal commercial','个人与商业展示'],['commercial resale','商业展示与转售'],['personal commercial resale','三项均获许可']]],
+    ['exclusive','买方取得独占许可','bool'],['designer_resale','设计师可另行上架成果','bool'],
+    ['source_included','包含可编辑 BLEND','bool'],['geometry_only','OBJ/FBX 只交静态几何','bool'],
+    ['rights_confirmed','已确认素材和肖像权','bool'],['remote_only','只做远程文件交付','bool'],['proven_tools','目标软件已试开并验证','bool'],
+    ['platform_ready','已开通对应卖家资格','bool'],['payout_ready','所在地区收款路径已核','bool'],['protected_payment','付款保护方式已核','bool'],
+    ['workflow','制作方式',[['assisted','AI 辅助'],['generated','生成式成果'],['manual','全人工']]],
+    ['platform_ai','平台 AI 条件','ai'],['buyer_ai','客户 AI 条件','ai']
+  ]],
+  ['打印参数 · 涉及打印时填写',[
+    ['dimension_basis','基准部位'],['dimension_mm','基准尺寸 mm','number'],['process','工艺与材料'],['wall_mm','工艺最薄壁 mm','number'],['parts','分件、间隙与装配'],['slicing','切片、试印和返修责任']
+  ]],
+  ['本单费用 · 空白保留待核',[
+    ['currency','币种',[['CNY','CNY'],['USD','USD'],['EUR','EUR'],['HKD','HKD'],['GBP','GBP']]],
+    ['budget','订单预算或报价','number'],['hours','制作小时','number'],['revision_hours','沟通及改稿小时','number'],
+    ['hourly','内部时薪','number'],['direct','其他直接成本','number'],['rate','平台扣点 %','number'],['minimum','最低佣金','number'],
+    ['cap','封顶，空为无上限','number'],['fixed','固定扣费','number'],['payout','分摊提现换汇费','number'],['target_margin','目标毛利率 %','number'],
+    ['fee_checked','已核对整套费用规则','bool']
+  ]]
+ ]
+ const flag=[['','待核'],['yes','是'],['no','否']],ai=[['unknown','待核'],['allow','允许'],['forbid','禁止'],['disclose','须披露']]
+ const form=([k,t,opts])=>{
+  if(opts==='bool')opts=flag;if(opts==='ai')opts=ai
+  let html=Array.isArray(opts)?'<select id="b_'+k+'">'+opts.map(([v,w])=>'<option value="'+v+'">'+w+'</option>').join('')+'</select>':
+   '<input id="b_'+k+'" '+(opts==='number'?'type="number" min="0" step="'+(k==='revision_rounds'?'1':'0.01')+'"':'type="text" maxlength="1200"')+'>'
+  return '<label>'+t+html+'</label>'
+ }
+ view.innerHTML=title('新单登记','只生成本机草稿，不记收入、不向平台提交')+
+  note('先填内部编号、平台和项目号。其余资料可以待核。本页不保存在浏览器，关闭前请导出 JSON。请勿填写密码、证件、银行卡或含签名的下载链接。')+
+  '<form id="draftform" autocomplete="off">'+groups.map(([t,fields])=>'<div class="sheet"><h3>'+t+'</h3><div class="form">'+fields.map(form).join('')+'</div></div>').join('')+
+  '<div class="buttons"><button class="btn mainact" type="submit">导出本单 JSON</button><button class="btn" type="button" id="restore">重新填写</button></div></form><div role="status" id="pending"></div>'
+ const controls=groups.flatMap(g=>g[1])
+ for(const [k] of controls){const n=$('b_'+k);if(k in draft)n.value=draft[k];n.oninput=()=>{draft[k]=n.value}}
+ const val=k=>$('b_'+k).value.trim()
+ const list=k=>val(k).split(/[\s,，、/]+/).map(x=>x.replace(/^\./,'').toLowerCase()).filter(Boolean)
+ const report=t=>$('pending').innerHTML=note(t)
+ $('restore').onclick=()=>{if(!Object.keys(draft).length||confirm('清除当前页未导出的草稿？')){draft={};intake()}}
+ $('draftform').onsubmit=ev=>{
+  ev.preventDefault()
+  const b=JSON.parse(JSON.stringify(D.blank))
+  if(!/^[\p{L}\p{N}_-]{1,70}$/u.test(val('id'))||!val('platform')||!val('reference')){report('请补编号、平台和项目号。编号只能有文字、数字、短横线与下划线。');return}
+  if(!list('formats').every(x=>/^[a-z0-9][a-z0-9_-]*$/.test(x))){report('文件后缀用空格或逗号分隔。');return}
+  for(const [k,,kind] of controls){
+   const dest=(k in b)?b:(k in b.print_spec)?b.print_spec:b.pricing
+   let v=val(k)
+   if(kind==='bool')v=v==='yes'?true:v==='no'?false:null
+   if(kind==='number'){
+    if(v==='')v=null
+    else if(!/^\d{1,10}(\.\d{1,2})?$/.test(v)){report('数字请用非负十进制，最多 2 位小数。');return}
+    else if(k==='revision_rounds'){v=Number(v);if(!Number.isInteger(v)||v>100){report('修改轮数填 0 到 100 的整数。');return}}
+    else if(k==='rate'||k==='target_margin'){if(+v>=100){report('百分比须小于 100。');return}v=(Number(v)/100).toFixed(4)}
+    else if((k==='dimension_mm'||k==='wall_mm')&&+v<=0){report('已知的尺寸和最小壁厚应大于零。');return}
+   }
+   if(k==='formats'||k==='licensed_uses')v=[...new Set(list(k))]
+   dest[k]=v
+  }
+  if(b.pricing.minimum!==null&&b.pricing.cap!==null&&+b.pricing.minimum>+b.pricing.cap){report('封顶佣金不能低于最低佣金。');return}
+  const blob=new Blob([JSON.stringify(b,null,2)],{type:'application/json;charset=utf-8'})
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=b.id+'.json'
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+  report('已请求下载 '+b.id+'.json。确认下载后交给 $consumer-3d-orders 导入并筛单。导出不会创建托管、接单或回款记录。')
+ }
+}
+function quote(){
+ const params=[['budget','订单总价',50],['hours','制作小时',2],['revision','沟通和返修小时',0.5],['hourly','内部时薪',10],['cost','其他直接成本',3],['rate','平台扣点 %',10],['min','最低佣金',0],['cap','封顶金额，空为不限',20],['fixed','固定手续费',0],['pay','分摊提现和换汇费用',1],['margin','目标毛利率 %',30]]
+ view.innerHTML=title('净收入试算','固定总价、单币种、每单按分舍入')+
+ note('初始数字仅演示算法。只填已核实的费率和费用。实际计时、阶梯费率、税费及跨币种结算要单独复核。')+
+ '<div class="sheet"><div class="form"><label>币种，仅切换单位<select id="ccy">'+['USD','CNY','EUR','GBP','HKD'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+ params.map(([k,t,v])=>'<label>'+t+'<input id="f_'+k+'" type="number" min="0" step="0.01" value="'+e(calcState[k]??v)+'"></label>').join('')+'</div><div class="buttons"><button class="btn" id="sample">载入 50 美元示例</button><button class="btn" id="clear">清空金额与费率</button></div></div><div id="calc" aria-live="polite"></div>'+
+ '<p class="muted">成本含人工与其他直接开支。预计净回款扣除佣金、固定扣费和分摊提现换汇费用。目标毛利率以净回款为分母。投标点、外包、运费、打样和返工按实际分别计入，避免重复扣除。</p>'
+ $('ccy').value=calcState.currency||'USD'
+ const update=()=>{
+  const x={};let valid=true;calcState.currency=$('ccy').value
+  for(const [key] of params){
+    let raw=$('f_'+key).value
+    calcState[key]=raw
+    if(raw===''&&key==='cap'&&!$('f_'+key).validity.badInput){x[key]=Infinity;continue}
+    if(!/^\d{1,8}(\.\d{1,2})?$/.test(raw)){valid=false;continue}
+    x[key]=Math.round(Number(raw)*100)
+  }
+  if(!valid||x.min>x.cap||x.rate>=10000||x.margin>=10000||x.hourly>1e8||x.hours+x.revision>1e7){
+     $('calc').innerHTML=note('请补齐各项，金额和比例需非负且最多两位小数，封顶不能低于最低佣金，扣点与目标毛利均须低于 100%。不收费请明确填 0。');return
+  }
+  const charge=p=>Math.min(x.cap,Math.max(x.min,Math.round(p*x.rate/10000)))+x.fixed+x.pay
+  const net=p=>p-charge(p),hours=x.hours+x.revision,cost=Math.round(hours*x.hourly/100)+x.cost
+  const ok=p=>net(p)*(10000-x.margin)>=cost*10000
+  let lo=0,hi=1
+  while(hi<1e11&&!ok(hi))hi*=2
+  if(!ok(hi)||cost===0){$('calc').innerHTML=note('报价量级异常或成本为零，请核对实际成本和扣费比例。');return}
+  while(hi-lo>1){let mid=Math.floor((lo+hi)/2);if(ok(mid))hi=mid;else lo=mid}
+  const fmt=c=>(c/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+  const received=net(x.budget),profit=received-cost
+  const ceiling=x.hourly?Math.floor(Math.max(0,received*(10000-x.margin)-x.cost*10000)*60/(10000*x.hourly)):null
+  const timeNote=ceiling===null?'内部时薪为零，无法反推可用时间。':'保留目标毛利时，制作、沟通与改稿合计最多 '+ceiling+' 分钟。'
+  $('calc').innerHTML=stats([[fmt(hi),'达到目标的最低报价 · '+calcState.currency],[fmt(received),'预计净回款'],[fmt(profit),'预计毛利'],[received>0?(100*profit/received).toFixed(2)+'%':'—','预计毛利率']])+
+    '<div class="sheet result"><p><strong>'+(ok(x.budget)?'当前金额达到目标':'建议缩小交付范围或提高报价')+'</strong>　预计扣费 '+fmt(charge(x.budget))+'，人工及直接成本 '+fmt(cost)+'。</p><p>'+timeNote+'</p><p class="muted">扣直接成本后每小时可分配 '+(hours?fmt(Math.round(100*(received-x.cost)/hours)):'待填工时')+'。未计入的税费、额外返修与提现差价需另补。</p></div><br>'
+ }
+ view.querySelectorAll('input,select').forEach(l=>l.oninput=update)
+ $('sample').onclick=()=>{calcState={};quote()}
+ $('clear').onclick=()=>{params.forEach(([k])=>$('f_'+k).value='');update()}
+ update()
+}
+function show(id){
+ if(!tabs.some(x=>x[0]===id))id='home'
+ active=id
+ $('tabs').innerHTML=tabs.map(x=>'<button data-page="'+x[0]+'" class="'+(x[0]===id?'on':'')+'" aria-current="'+(x[0]===id?'page':'false')+'">'+x[1]+'</button>').join('')
+ ;({home,map,jobs,intake,quote,flow,rules,words,fees:feeTable})[id]()
+ $('tabs').querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})
+ window.scrollTo(0,0)
+}
+document.addEventListener('click',async evt=>{
+ const b=evt.target.closest('button')
+ if(!b)return
+ if(b.dataset.page){if(location.hash==='#'+b.dataset.page)show(b.dataset.page);else location.hash=b.dataset.page}
+ if(b.classList.contains('copy')){
+  const field=b.parentNode.querySelector('textarea')
+  try{await navigator.clipboard.writeText(field.value);b.textContent='已复制'}catch{field.select();b.textContent='已选中，请按复制键'}
+ }
+})
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)))
+show(location.hash.slice(1))
+</script></html>

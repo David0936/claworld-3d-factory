@@ -1,0 +1,15 @@
+{
+  "currency": "CNY",
+  "machine_rates": {},
+  "labor": {
+    "hours": null,
+    "hourly_rate": null,
+    "actual_payment": null
+  },
+  "expenses": [],
+  "platform_fee_rate": null,
+  "target_gross_margin_rate": null,
+  "quote_basis": "gross",
+  "negotiated_quote": null,
+  "actual_received": null
+}

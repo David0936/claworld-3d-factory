@@ -28,3 +28,12 @@ jobs:
           python3 install.py
           python3 skills/industrial-3d-pipeline/scripts/pipeline.py init "$RUNNER_TEMP/demo"
           python3 -m json.tool "$RUNNER_TEMP/demo/jobs.json"
+      - name: Check offline intake, pricing and recovery
+        run: |
+          set -eu
+          python3 tests/desk_test.py
+          python3 tests/costing_test.py
+          python3 tests/recovery_test.py
+          python3 skills/industrial-3d-pipeline/scripts/stl_probe.py --self-test
+          python3 skills/consumer-3d-orders/scripts/market.py skills/consumer-3d-orders/templates/catalog.json "$RUNNER_TEMP/market.html"
+          test -s "$RUNNER_TEMP/market.html"

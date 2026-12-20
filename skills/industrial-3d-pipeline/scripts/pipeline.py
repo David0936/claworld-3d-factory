@@ -1,260 +1,190 @@
-"""Python 3.9+, standard library. One worker per machine by default."""
+"""One entry point for local, shared and offline production jobs."""
 
 import argparse
-import hashlib
-import json
-import os
-import platform
-import re
-import shutil
 import socket
-import subprocess
 import sys
-import time
-import uuid
 from pathlib import Path
 
-S = Path(__file__).resolve().parent
-P = argparse.ArgumentParser()
-P.add_argument(
-    "action", choices=["init", "demo", "audit", "plan", "work", "status", "ledger"]
-)
-P.add_argument("directory", type=Path)
-P.add_argument("--pool", default="local")
-P.add_argument("--limit", type=int, default=0)
-P.add_argument("--node", default=socket.gethostname())
-A = P.parse_args()
-root = A.directory.resolve()
+import farm
+import orders
+import reporting
+from core import DEVICES, SIZES, S, init, inside, invoke, load_tasks
 
 
-def save(path, value):
-    tmp = path.with_name("." + uuid.uuid4().hex)
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf8")
-    tmp.replace(path)
-
-
-def digest(path):
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1048576), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def run(data, base):
-    app = os.getenv("BLENDER") or shutil.which("blender")
-    mac = Path("/Applications/Blender.app/Contents/MacOS/Blender")
-    if not app and mac.is_file():
-        app = str(mac)
-    if os.getenv("BPY_PYTHON") and not os.getenv("BLENDER"):
-        app = None
-    py = Path.home() / ".local/share/industrial-3d-pipeline/env/bin/python"
-    cmd = (
-        [
-            app,
-            "-b",
-            "--factory-startup",
-            "--disable-autoexec",
-            "--python-exit-code",
-            "1",
-            "-P",
-            str(S / "scene.py"),
-            "--",
-        ]
-        if app
-        else [
-            os.getenv("BPY_PYTHON", str(py) if py.exists() else sys.executable),
-            str(S / "scene.py"),
-        ]
+def arguments():
+    parser = argparse.ArgumentParser(
+        description="三维生产、分派与交付。对每个子命令使用 -h 查看参数。"
     )
-    report = base.with_suffix(".json")
-    data["report"] = str(report)
-    with base.with_suffix(".log").open("w") as log:
-        subprocess.run(
-            cmd + [json.dumps(data)], stdout=log, stderr=subprocess.STDOUT, check=True
+    subs = parser.add_subparsers(dest="action", required=True)
+    commands = {
+        "init": "初始化手工项目",
+        "ledger": "在私有目录生成空白结算账本",
+        "demo": "在 init 项目创建四帧样例",
+        "order": "用已打包的 .blend 建立独立订单",
+        "showcase": "创建原创拆解演示订单",
+        "plan": "列出任务池和镜头",
+        "audit": "实际打开文件核对依赖和设备",
+        "pilot": "试渲首、中、相邻和末帧",
+        "run": "按帧段并行续渲",
+        "work": "兼容单帧工人",
+        "collect": "合并其他副本的校验合格帧",
+        "locks": "检查遗留锁和进程状态",
+        "recover": "在原主机上隔离已停止进程留下的单帧锁",
+        "status": "校验当前帧，缺失返回 1",
+        "report": "生成本地进度和机时报告",
+        "pack": "按订单白名单出包并回读",
+        "verify": "重新校验已交付 ZIP 路径和内容",
+        "journal": "复核交付包、本机出包记录和展开文件，登记项目变更",
+    }
+    for action, help_text in commands.items():
+        p = subs.add_parser(action, help=help_text, description=help_text)
+        p.add_argument(
+            "directory", type=Path, metavar="ZIP" if action == "verify" else "PROJECT"
         )
-    info = json.loads(report.read_text(encoding="utf8"))
-    if data["action"] == "render":
-        peaks = re.findall(
-            r"Peak ([0-9.]+)M", base.with_suffix(".log").read_text(errors="replace")
-        )
-        info["blender_peak_MiB"] = max(map(float, peaks), default=None)
-        report.unlink()
-    return info
+        if action == "journal":
+            p.add_argument("--revision", help="默认读取订单当前修订号")
+            p.add_argument("--change", required=True, help="修改内容及依据")
+            p.add_argument("--pending", required=True, help="待确认和未测范围")
+            p.add_argument("--rollback", required=True, help="恢复点或首版说明")
+        if action in ("order", "showcase"):
+            if action == "order":
+                p.add_argument("--source", type=Path, required=True)
+            p.add_argument(
+                "--formats",
+                nargs="+",
+                type=str.lower,
+                metavar="FORMAT",
+                help="例如 png mp4 glb blend exr。外部格式只登记分流",
+            )
+            p.add_argument("--id")
+            p.add_argument("--revision", default="1")
+            p.add_argument("--industry")
+            p.add_argument("--purpose")
+            p.add_argument("--collection", help="只将指定集合导出为模型")
+            p.add_argument(
+                "--geometry-only",
+                action="store_true",
+                help="明确接受 OBJ/FBX 仅交静态三角网格，无材质、绑定、层级或动画",
+            )
+            p.add_argument("--audio", type=Path)
+            p.add_argument("--frames", nargs=2, type=int, metavar=("START", "END"))
+            p.add_argument("--still", type=int)
+            p.add_argument("--pool", default="local")
+            p.add_argument("--device", choices=DEVICES, default="CPU")
+            p.add_argument("--size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
+            p.add_argument("--preset", choices=list(SIZES))
+        if action in ("audit", "status", "plan", "run", "work", "pilot", "collect"):
+            p.add_argument(
+                "--pool",
+                default="local" if action in ("run", "work", "pilot") else None,
+            )
+            p.add_argument("--job", help="仅处理指定镜头")
+        if action in ("run", "work", "pilot", "collect"):
+            p.add_argument("--node", default=socket.gethostname())
+        if action == "recover":
+            p.add_argument("--job", required=True)
+            p.add_argument("--node", required=True)
+            p.add_argument("--frame", required=True, type=int)
+            p.add_argument("--min-age-minutes", default=30, type=int)
+        if action in ("run", "work", "pilot"):
+            p.add_argument(
+                "--limit", type=int, default=0, help="最多领取的帧数，0 为全部"
+            )
+            p.add_argument("--workers", type=int, default=1)
+            p.add_argument("--chunk", type=int, default=1 if action == "work" else 8)
+            p.add_argument("--shard", default="1/1", help="离线副本分片，例如 1/2")
+            p.add_argument("--reserve-gib", type=int, default=20)
+        if action == "collect":
+            p.add_argument("--from-dir", type=Path, required=True)
+    return parser.parse_args()
 
 
-if A.action == "ledger":
-    template = S.parent / "templates" / "settlement.xlsx"
-    target = root / "三维商单结算台账.xlsx"
-    data = template.read_bytes()
-    root.mkdir(parents=True, exist_ok=True)
+def main():
+    args = arguments()
+    a = args.action
+    root = args.directory.expanduser().resolve()
+    if a == "ledger":
+        root.mkdir(parents=True, exist_ok=True)
+        dest = root / "三维商单结算台账.xlsx"
+        data = (S.parent / "templates/settlement.xlsx").read_bytes()
+        with dest.open("xb") as f:
+            f.write(data)
+        print(dest)
+        return
+    if a == "init":
+        init(root)
+        print(root)
+        return
+    if a in ("order", "showcase"):
+        return orders.create(root, args)
+    if a == "journal":
+        from journal import record
+
+        print(*record(root, args.revision, args.change, args.pending, args.rollback))
+        return
+    if a == "verify":
+        from deliver import verify
+
+        print("已校验", len(verify(root)["files"]), "个文件", root)
+        return
+    if a == "demo":
+        src = inside(root, "source/demo.blend")
+        if src.exists():
+            raise FileExistsError(src)
+        print(invoke(dict(action="demo", file=str(src)), inside(root, "reports/demo")))
+        return
+    tasks = load_tasks(root, getattr(args, "pool", None), getattr(args, "job", None))
+    if a == "plan":
+        for t in tasks:
+            print(
+                t.name,
+                t.job["pool"],
+                t.job["preset"],
+                t.job["device"],
+                t.size,
+                len(t.frames),
+                "帧",
+                t.directory.name,
+            )
+        o = orders.request(root)
+        if o:
+            for d in o["deliver"]:
+                print(d["format"], orders.ACTIONS.get(d["format"], "等待原生工具完成"))
+    elif a == "audit":
+        if tasks:
+            farm.audit(root, tasks)
+        else:
+            print(
+                orders.inspect_source(root, inside(root, orders.request(root)["model"]))
+            )
+    elif a in ("work", "run", "pilot"):
+        farm.execute(root, tasks, args)
+        if a == "pilot":
+            reporting.report(root, load_tasks(root))
+    elif a == "collect":
+        farm.collect(root, tasks, args.from_dir, args.node)
+    elif a in ("locks", "recover"):
+        from recovery import inspect_locks, recover
+
+        if a == "locks":
+            inspect_locks(tasks)
+        else:
+            recover(root, tasks[0], args)
+    elif a == "status":
+        stats = reporting.summary(root, tasks)
+        reporting.present(stats)
+        return 0 if stats["frames_complete"] else 1
+    elif a == "report":
+        reporting.report(root, tasks)
+    elif a == "pack":
+        from deliver import pack
+
+        pack(root, tasks)
+
+
+if __name__ == "__main__":
     try:
-        with target.open("xb") as file:
-            file.write(data)
-    except FileExistsError:
-        sys.exit(f"已保留原台账，请使用其他目录新建。{target}")
-    print(target)
-    sys.exit()
-
-if A.action == "init":
-    root.mkdir(parents=True, exist_ok=True)
-    for d in ["source", "assets", "cache", "renders", "reports", "delivery"]:
-        (root / d).mkdir(exist_ok=True)
-    for f in (S.parent / "assets").iterdir():
-        if f.is_file() and not (root / f.name).exists():
-            shutil.copyfile(f, root / f.name)
-    print(root)
-    sys.exit()
-if A.action == "demo":
-    p = root / "source/demo.blend"
-    if p.exists():
-        sys.exit("demo already exists")
-    print(run(dict(action="demo", file=str(p)), root / "reports/demo"))
-    sys.exit()
-sizes = {
-    "test": [160, 90],
-    "preview": [960, 540],
-    "trial": [1920, 1080],
-    "final": [3840, 2160],
-}
-jobs = json.loads((root / "jobs.json").read_text(encoding="utf8"))
-seen = set()
-tasks = []
-for j in jobs:
-    name = j["id"]
-    if not re.fullmatch(r"[\w-]+", name) or name in seen:
-        raise ValueError(name)
-    seen.add(name)
-    if A.action == "work" and j["pool"] != A.pool:
-        continue
-    p = (root / j["file"]).resolve()
-    if not p.is_relative_to(root) or p.suffix.lower() != ".blend":
-        raise ValueError(p)
-    if not j.get("pool") or j.get("device") not in (
-        "CPU",
-        "METAL",
-        "CUDA",
-        "OPTIX",
-        "HIP",
-        "ONEAPI",
-    ):
-        raise ValueError(j)
-    if not 0 <= j["start"] <= j["end"] or not j.get("revision"):
-        raise ValueError(j)
-    mode = j["preset"]
-    size = j.get("size", sizes[mode])
-    if len(size) != 2 or not all(type(i) == int and i > 0 for i in size):
-        raise ValueError(size)
-    key = hashlib.sha256(
-        (digest(p) + digest(S / "scene.py") + json.dumps(j, sort_keys=True)).encode()
-    ).hexdigest()[:16]
-    tasks.append((j, p, root / "renders" / (name + "-" + key), size))
-
-
-def valid(out, meta):
-    try:
-        return out.is_file() and json.loads(meta.read_text())["sha256"] == digest(out)
-    except (OSError, ValueError, KeyError):
-        return False
-
-
-count = failed = 0
-for j, p, d, size in tasks:
-    name = j["id"]
-    if A.action == "audit":
-        report = root / "reports" / (name + "-" + str(time.time_ns()))
-        info = run(dict(action="audit", file=str(p)), report)
-        info.update(
-            host=platform.platform(),
-            cpu=os.cpu_count(),
-            free_GiB=round(shutil.disk_usage(root).free / 2**30, 1),
-        )
-        if hasattr(os, "sysconf"):
-            info["ram_GiB"] = round(
-                os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / 2**30, 1
-            )
-        prev = sorted((root / "reports").glob(name + "-[0-9]*.json"))
-        if len(prev) > 1:
-            old = json.loads(prev[-2].read_text())
-            info["delta"] = {
-                k: info[k] - old[k] for k in ("objects", "faces", "bytes", "load_s")
-            }
-        save(report.with_suffix(".json"), info)
-        print(info)
-        if info["missing"] or not info["camera"]:
-            failed += 1
-        continue
-    if A.action == "plan":
-        print(name, j["pool"], j["preset"], size, j["start"], j["end"], d)
-        continue
-    d.mkdir(exist_ok=True)
-    done = busy = missing = 0
-    for n in range(j["start"], j["end"] + 1):
-        stem = f"{n:06}"
-        ext = ".png" if j["preset"] == "preview" else ".exr"
-        out = d / (stem + ext)
-        meta = d / (stem + ".json")
-        lock = d / (stem + ".lock")
-        if valid(out, meta):
-            done += 1
-            continue
-        if lock.exists():
-            busy += 1
-            continue
-        if A.action == "status":
-            missing += 1
-            continue
-        if A.limit and count >= A.limit:
-            sys.exit(int(bool(failed)))
-        if shutil.disk_usage(root).free < 20 * 2**30:
-            sys.exit("less than 20 GiB free")
-        try:
-            lock.mkdir()
-        except FileExistsError:
-            continue
-        try:
-            if valid(out, meta):
-                continue
-            save(
-                lock / "owner.json",
-                dict(node=A.node, pid=os.getpid(), start=time.time()),
-            )
-            temp = lock / ("frame" + ext)
-            started = time.monotonic()
-            info = run(
-                dict(
-                    action="render",
-                    file=str(p),
-                    out=str(temp),
-                    frame=n,
-                    size=size,
-                    preset=j["preset"],
-                    device=j["device"],
-                    fps=j.get("fps"),
-                ),
-                d / (stem + "-" + uuid.uuid4().hex),
-            )
-            info.update(
-                wall_s=time.monotonic() - started,
-                node=A.node,
-                sha256=digest(temp),
-                bytes=temp.stat().st_size,
-                frame=n,
-            )
-            temp.replace(out)
-            save(meta, info)
-            print(name, n, "OK", info, flush=True)
-            count += 1
-        except Exception as e:
-            print(name, n, "FAILED", type(e).__name__, d, file=sys.stderr)
-            failed += 1
-            break
-        finally:
-            shutil.rmtree(lock)
-    if A.action == "status":
-        print(name, dict(done=done, busy=busy, missing=missing))
-        if missing or busy:
-            failed += 1
-if A.action == "work" and not any(j["pool"] == A.pool for j, *_ in tasks):
-    sys.exit("unknown pool")
-sys.exit(int(bool(failed)))
+        sys.exit(main())
+    except (RuntimeError, ValueError, TypeError, KeyError, OSError) as e:
+        print(f"未完成 · {e}", file=sys.stderr)
+        sys.exit(2)

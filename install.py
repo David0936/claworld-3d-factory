@@ -1,11 +1,14 @@
-"""Install only this skill, preserving a backup if the target differs."""
+"""Install selected standalone Codex skills from this checkout with local backups."""
 
-import os, shutil, time
+import argparse
+import os
+import shutil
+import tempfile
+import time
 from pathlib import Path
 
-src = Path(__file__).resolve().parent / "skills/industrial-3d-pipeline"
-home = Path(os.getenv("CODEX_HOME", Path.home() / ".codex"))
-dst = home / "skills" / src.name
+BASE = Path(__file__).resolve().parent / "skills"
+NAMES = ("industrial-3d-pipeline", "consumer-3d-orders")
 
 
 def files(folder):
@@ -16,24 +19,54 @@ def files(folder):
     }
 
 
-if dst.is_symlink():
-    raise SystemExit("Resolve the existing symlink before installing")
-if dst.exists() and files(dst) == files(src):
-    print("Already synchronized", dst)
-else:
-    backup = home / "skill-backups" / f"{src.name}-{time.time_ns()}"
-    backup.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists():
-        dst.rename(backup)
-        print("Backup", backup)
-    try:
-        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
-        if files(src) != files(dst):
-            raise RuntimeError("copy mismatch")
-    except Exception:
-        if dst.exists():
-            dst.rename(backup.with_suffix(".incomplete"))
-        if backup.exists():
-            backup.rename(dst)
-        raise
-    print("Installed", dst)
+def install(home, selected):
+    root = home / "skills"
+    root.mkdir(exist_ok=True, parents=True)
+    changes = []
+    with tempfile.TemporaryDirectory(prefix=".3d-install-", dir=root) as tmp:
+        for name in selected:
+            src = BASE / name
+            dst = root / name
+            if dst.is_symlink() or (dst.exists() and not dst.is_dir()):
+                raise SystemExit(f"请先核实目标路径 {dst}")
+            if not (src / "SKILL.md").is_file():
+                raise SystemExit(f"缺少技能 {src}")
+            if dst.exists() and files(dst) == files(src):
+                print("Already synchronized", dst)
+                continue
+            stage = Path(tmp) / name
+            shutil.copytree(
+                src, stage, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
+            )
+            if files(src) != files(stage):
+                raise RuntimeError("copy mismatch")
+            changes.append(
+                (stage, dst, home / "skill-backups" / f"{name}-{time.time_ns()}")
+            )
+        if not changes:
+            return
+        (home / "skill-backups").mkdir(parents=True, exist_ok=True)
+        applied = []
+        try:
+            for stage, dst, backup in changes:
+                if dst.exists():
+                    dst.rename(backup)
+                    print("Backup", backup)
+                applied.append((dst, backup))
+                stage.rename(dst)
+                print("Installed", dst)
+        except BaseException:
+            for dst, backup in reversed(applied):
+                if dst.exists():
+                    dst.rename(backup.with_suffix(".incomplete"))
+                if backup.exists():
+                    backup.rename(dst)
+            raise
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", choices=NAMES, help="只安装指定技能；默认安装两项")
+    args = parser.parse_args()
+    home = Path(os.getenv("CODEX_HOME", Path.home() / ".codex")).expanduser()
+    install(home, [args.only] if args.only else NAMES)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>三维作品集</title>
+<style>
+:root{--ink:#192c2e;--soft:#54686b;--line:#c6ceca;--paper:#f7f6f0;--teal:#0c6658;--tint:#d5e5d9;--warm:#d85931}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,Inter,"PingFang SC","Microsoft YaHei",sans-serif}button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}button:focus-visible{outline:3px solid var(--warm);outline-offset:4px}main{max-width:1450px;margin:auto;padding:0 clamp(17px,5vw,88px) 28px}header,.brand,.switch,.line,.actions{display:flex;align-items:center}header,.line,.actions{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid var(--line)}.brand{gap:11px;font-size:16px;letter-spacing:.09em;font-weight:820}.brand svg{width:37px;height:37px}.switch{gap:5px}.switch button{font-size:13px;min-width:46px;font-weight:620;padding:6px 11px;border-radius:30px}.switch button[aria-pressed=true]{background:var(--ink);color:white}
+h1{margin:0;font-size:clamp(30px,3.55vw,55px);line-height:1.2;letter-spacing:-.045em;font-weight:700}h2{font-size:clamp(28px,2.95vw,44px);margin:16px 0 16px;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}p{margin:0;text-wrap:pretty}.line{padding:33px 0 28px;gap:16px}.mono,small{font:550 11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.10em;text-transform:uppercase}.mono{color:var(--teal)}.show{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr);border:1px solid var(--line);background:#fffcf7;border-radius:18px;overflow:hidden}.media{display:grid;align-content:center;background:#101d28;position:relative;min-width:0;isolation:isolate}.media img,.media video{display:block;width:100%;height:100%;max-height:65vh;object-fit:contain}.media video{aspect-ratio:16/9}.media img{aspect-ratio:3/2}article{padding:clamp(21px,3vw,49px);display:flex;flex-direction:column;justify-content:center;gap:0}.desc{font-size:clamp(15px,1.25vw,18px);color:#394e50}.tag{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:680;color:var(--teal)}.tag i{width:8px;height:8px;display:inline-block;border-radius:50%;background:var(--warm)}.formats{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-size:14px;font-weight:670;line-height:1.55}.limit{font-size:13px;color:var(--soft);margin-top:9px}.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0 32px}.thumb{border-top:3px solid var(--line);text-align:left;display:flex;padding:13px 8px 11px 0;gap:13px;align-items:center;font-size:15px;font-weight:630;line-height:1.4}.thumb:hover{border-color:var(--teal)}.thumb[aria-pressed=true]{border-color:var(--warm)}.thumb img{width:80px;height:52px;object-fit:cover;border-radius:6px}.thumb span{display:block}.thumb small{display:block;color:var(--soft);margin-bottom:4px}footer{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr 2fr;gap:22px}footer b{color:var(--teal);font-size:15px}footer p{color:var(--soft);font-size:14px;max-width:90ch}#intro{max-width:23em}#position{white-space:nowrap}
+@media(max-width:850px){.show{grid-template-columns:1fr}.media img,.media video{max-height:53vh}.strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}.thumb{display:block;font-size:13px;padding:9px 0}.thumb img{width:100%;height:auto;aspect-ratio:1.7;margin-bottom:6px}header{padding:14px 0}footer{grid-template-columns:1fr;gap:8px}.line{padding:22px 0}h2{margin:10px 0}.formats{margin-top:14px;padding-top:14px}.brand{font-size:13px;letter-spacing:.05em}.brand svg{width:31px;height:31px}.switch button{padding:5px 7px;min-width:37px}}
+@media(max-width:480px){.line{align-items:start;gap:10px}#position{padding-top:5px;font-size:10px}.thumb small{font-size:10px}.formats{font-size:13px}}
+</style></head>
+<body><main><header><div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="#0c6658" d="M18 1 34 10 18 19 2 10Z"/><path d="M2 13 16.5 21V35L2 27Z" fill="#204243"/><path d="M34 13 19.5 21V35L34 27Z" fill="#d85b32"/></svg><span id="brand"></span></div><div class="switch"><button id="cn">中文</button><button id="en">EN</button></div></header>
+<div class="line"><h1 id="intro"></h1><span class="mono" id="position"></span></div>
+<section class="show" aria-live="polite">
+<div class="media" id="media"></div>
+<article><div class="tag"><i></i><span id="category"></span></div><h2 id="title"></h2><p class="desc" id="detail"></p><p class="formats" id="formats"></p><p class="limit" id="limit"></p></article>
+</section><nav class="strip" id="strip" aria-label="作品 / Works"></nav>
+<footer><b id="workflow"></b><p id="note"></p></footer></main>
+<script>
+const D=/*__WORKS__*/null;
+let index=0,lang=0;
+const $=id=>document.getElementById(id), txt=(id,value)=>$(id).textContent=value,num=n=>String(n).padStart(2,'0');
+function render(){
+ const w=D.works[index];document.documentElement.lang=lang?'en':'zh-Hans';
+ txt('brand',D.brand);txt('intro',D.intro[lang]);txt('note',D.note[lang]);
+ txt('position',num(index+1)+' / '+num(D.works.length));txt('workflow',lang?'Start with a reference':'从一张参考图开始');
+ document.title=D.brand+' · '+w.title[lang];
+ for(const k of ['category','title','detail','formats','limit'])txt(k,w[k][lang]);
+ for(const [i,k] of ['cn','en'].entries())$(k).setAttribute('aria-pressed',lang===i);
+ const m=document.createElement(w.video?'video':'img');
+ if(w.video){m.controls=true;m.loop=true;m.playsInline=true;m.preload='metadata';m.poster=w.image;m.src=w.video;m.setAttribute('aria-label',w.title[lang])}
+ else{m.src=w.image;m.alt=w.title[lang]}
+ $('media').replaceChildren(m);
+ $('strip').replaceChildren(...D.works.map((v,i)=>{
+  const b=document.createElement('button');b.className='thumb';b.setAttribute('aria-pressed',i===index);
+  const img=document.createElement('img');img.alt='';img.src=v.image;
+  const title=document.createElement('span'),n=document.createElement('small');n.textContent='Nº '+num(i+1);title.append(n,v.category[lang]);b.append(img,title);
+  b.onclick=()=>{index=i;render();$('strip').children[i].focus({preventScroll:true});if(window.innerWidth<850)$('intro').scrollIntoView({block:'start'})};return b
+ }));
+}
+$('cn').onclick=()=>{lang=0;render()};$('en').onclick=()=>{lang=1;render()};
+document.addEventListener('keydown',ev=>{if(ev.target.tagName==='VIDEO'||ev.altKey||ev.ctrlKey||ev.metaKey)return;if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){index=(index+(ev.key==='ArrowRight'?1:-1)+D.works.length)%D.works.length;render();$('strip').children[index].focus({preventScroll:true})}});
+render()
+</script></body></html>
