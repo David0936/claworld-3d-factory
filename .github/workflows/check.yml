@@ -1,0 +1,30 @@
+name: Verify iteration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check version and log
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -eu
+          grep -F "## $(cat VERSION) " CHANGELOG.md
+          if [ -n "$BASE" ] && [ "$BASE" != 0000000000000000000000000000000000000000 ]; then
+            git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/changed"
+            grep -Fx CHANGELOG.md "$RUNNER_TEMP/changed"
+            grep -Fx VERSION "$RUNNER_TEMP/changed"
+          fi
+      - name: Check install
+        run: |
+          python3 -m compileall -q skills tests install.py
+          export CODEX_HOME="$RUNNER_TEMP/codex"
+          python3 install.py
+          python3 install.py
+          python3 skills/industrial-3d-pipeline/scripts/pipeline.py init "$RUNNER_TEMP/demo"
+          python3 -m json.tool "$RUNNER_TEMP/demo/jobs.json"

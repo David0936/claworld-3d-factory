@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨行业三维制作与渲染"
+  short_description: "从资料建模、Blender 试片和多机分帧到工程交付验收"
+  default_prompt: "使用 $industrial-3d-pipeline 识别项目交付要求，检查本机与资产，制作可验证样片并规划分流。"
